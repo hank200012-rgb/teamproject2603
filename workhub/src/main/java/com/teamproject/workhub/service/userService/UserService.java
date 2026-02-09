@@ -31,7 +31,7 @@ public class UserService {
 
     // 1. 사원 등록 (무조건 USER, 비번 1111)
 
-    @jakarta.transaction.Transactional
+    @Transactional
     public void registerUser(RegisterRequest request) {
         if (userRepository.existsByEmployeeNo(request.getEmployeeNo())) {
             throw new IllegalArgumentException("이미 존재하는 사번입니다.");
@@ -44,6 +44,11 @@ public class UserService {
                 .isActive(true)
                 .mustChangePassword(true)
                 .build();
+
+        System.out.println("========== DEBUG ==========");
+        System.out.println("User role: " + user.getRole());
+        System.out.println("Role is null? " + (user.getRole() == null));
+        System.out.println("===========================");
 
         User savedUser = userRepository.save(user);
 
