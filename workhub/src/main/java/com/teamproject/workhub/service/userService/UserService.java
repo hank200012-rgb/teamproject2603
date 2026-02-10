@@ -60,6 +60,7 @@ public class UserService {
                 .employeeNo(request.getEmployeeNo())
                 .name(request.getName())
                 .department(dept)
+                .role(Role.USER)
                 .email(request.getEmail())
                 .phone(request.getPhone())
                 .position(request.getPosition())
