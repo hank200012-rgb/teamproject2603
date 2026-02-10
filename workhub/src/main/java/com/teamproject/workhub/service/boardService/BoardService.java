@@ -3,6 +3,7 @@ package com.teamproject.workhub.service.boardService;
 import com.teamproject.workhub.dto.boardDto.BoardRequestDTO;
 import com.teamproject.workhub.dto.boardDto.BoardResponseDTO;
 import com.teamproject.workhub.entity.boardEntity.Board;
+import com.teamproject.workhub.entity.boardEntity.Importance;
 import com.teamproject.workhub.entity.employeeEntity.Employee;
 import com.teamproject.workhub.entity.userEntity.Role;
 import com.teamproject.workhub.entity.userEntity.User;
@@ -68,6 +69,18 @@ public class BoardService {
 
 
     }
+
+    // 중요도 높은 게시글 5개 리스트
+
+    public List<BoardResponseDTO> getImportanceTopFive() {
+
+        List<Board> boards = boardRepository.findTop5ByImportanceOrderByCreatedAt(Importance.HIGH);
+
+        return boards.stream().map(BoardResponseDTO::new).toList();
+
+    }
+
+
 
 
     // 게시글 상세 조회
