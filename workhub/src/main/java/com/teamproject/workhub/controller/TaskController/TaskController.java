@@ -42,10 +42,58 @@ public class TaskController {
 
     // TODO: GET    /tasks            작업 목록 조회
     @GetMapping
-    public List<TaskResponseDto> getAllTasks() {
+    public List<TaskResponseDto> getAllTasks(HttpServletRequest httpRequest) {  // ⭐ HttpServletRequest 추가
+        // 1. 세션에서 로그인 사용자 정보 가져오기
+        HttpSession session = httpRequest.getSession(false);
+        if (session == null || session.getAttribute("loginUser") == null) {
+            throw new IllegalArgumentException("로그인이 필요합니다.");
+        }
+
+        User loginUser = (User) session.getAttribute("loginUser");
+
+        // 2. 모든 업무 조회
         List<Task> tasks = taskService.getAllTasks();
+
+        // 3. USER면 자기 업무만 필터링
+        if (loginUser.getRole() == Role.USER) {
+            Employee loginEmployee = employeeRepository.findByUser(loginUser)
+                    .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
+
+            tasks = tasks.stream()
+                    .filter(task -> task.getEmployeeId() != null &&
+                            task.getEmployeeId().equals(loginEmployee.getId()))
+                    .collect(Collectors.toList());
+        }
+        // ADMIN이면 모든 업무 반환
+
+        // 4. DTO 변환
         return tasks.stream()
-                .map(TaskResponseDto::from)
+                .map(task -> {
+                    TaskResponseDto dto = TaskResponseDto.from(task);
+
+                    String assigneeName = "미지정";
+                    if (task.getEmployeeId() != null) {
+                        Employee employee = employeeRepository.findById(task.getEmployeeId())
+                                .orElse(null);
+                        if (employee != null) {
+                            assigneeName = employee.getName();
+                        }
+                    }
+
+                    return TaskResponseDto.builder()
+                            .id(dto.getId())
+                            .employeeId(dto.getEmployeeId())
+                            .userId(dto.getUserId())
+                            .departNo(dto.getDepartNo())
+                            .title(dto.getTitle())
+                            .description(dto.getDescription())
+                            .assigneeName(assigneeName)
+                            .status(dto.getStatus())
+                            .priority(dto.getPriority())
+                            .dueDate(dto.getDueDate())
+                            .createdAt(dto.getCreatedAt())
+                            .build();
+                })
                 .collect(Collectors.toList());
     }
     // TODO: GET    /tasks/{taskId}   작업 상세 조회
@@ -107,7 +155,32 @@ public class TaskController {
     @PatchMapping("/{taskId}/status")
     public ResponseEntity<TaskResponseDto> updateTaskStatus(
             @PathVariable Long taskId,
-            @RequestBody Map<String, String> request) {
+            @RequestBody Map<String, String> request,
+            HttpServletRequest httpRequest) {  // ⭐ HttpServletRequest 추가
+
+        // 1. 세션에서 로그인 사용자 정보 가져오기
+        HttpSession session = httpRequest.getSession(false);
+        if (session == null || session.getAttribute("loginUser") == null) {
+            throw new IllegalArgumentException("로그인이 필요합니다.");
+        }
+
+        User loginUser = (User) session.getAttribute("loginUser");
+
+        // 2. 업무 조회
+        Task task = taskService.getTaskById(taskId);
+
+        // 3. 권한 체크 (USER면 본인 업무만)
+        if (loginUser.getRole() == Role.USER) {
+            Employee loginEmployee = employeeRepository.findByUser(loginUser)
+                    .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
+
+            if (!task.getEmployeeId().equals(loginEmployee.getId())) {
+                throw new IllegalArgumentException("본인의 업무만 상태를 변경할 수 있습니다.");
+            }
+        }
+        // ADMIN이면 모든 업무 변경 가능
+
+        // 4. 상태 변경
         String status = request.get("status");
         TaskResponseDto response = taskService.updateTaskStatus(taskId, status);
         return ResponseEntity.ok(response);
