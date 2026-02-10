@@ -62,6 +62,13 @@ public class BoardController {
     }
 
 
+    @GetMapping("/importance")
+    public ResponseEntity<List<BoardResponseDTO>> getImportanceTopFive() {
+        List<BoardResponseDTO> fiveBoards = boardService.getImportanceTopFive();
+        return ResponseEntity.ok(fiveBoards);
+    }
+
+
     // 게시글 상세 조회
     @GetMapping("/{id}")
     public ResponseEntity<BoardResponseDTO> getDetail(@PathVariable Long id) {
