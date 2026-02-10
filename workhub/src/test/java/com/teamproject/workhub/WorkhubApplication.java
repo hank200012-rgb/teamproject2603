@@ -9,7 +9,7 @@ import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoCon
         SecurityAutoConfiguration.class,
         UserDetailsServiceAutoConfiguration.class
 })
-public class WorkhubApplication {
+public class  WorkhubApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(WorkhubApplication.class, args);
