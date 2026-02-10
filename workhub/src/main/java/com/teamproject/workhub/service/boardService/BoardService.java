@@ -74,7 +74,7 @@ public class BoardService {
 
     public List<BoardResponseDTO> getImportanceTopFive() {
 
-        List<Board> boards = boardRepository.findTop5ByImportanceOrderByCreatedAt(Importance.HIGH);
+        List<Board> boards = boardRepository.findTop5ByImportanceOrderByCreatedAtDesc(Importance.HIGH);
 
         return boards.stream().map(BoardResponseDTO::new).toList();
 
