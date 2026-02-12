@@ -2,6 +2,7 @@ package com.teamproject.workhub.service.boardService;
 
 import com.teamproject.workhub.dto.boardDto.BoardRequestDTO;
 import com.teamproject.workhub.dto.boardDto.BoardResponseDTO;
+import com.teamproject.workhub.dto.boardDto.BoardUpdateDTO;
 import com.teamproject.workhub.entity.boardEntity.Board;
 import com.teamproject.workhub.entity.boardEntity.Importance;
 import com.teamproject.workhub.entity.employeeEntity.Employee;
@@ -102,6 +103,33 @@ public class BoardService {
             return dto;
     }
 
+
+
+    // 게시글 수정
+
+    @Transactional
+    public void boardUpdate(Long id, Long currentUserId, BoardUpdateDTO bto) throws Exception {
+        // 1. User 및 Employee 권한 조회
+        User user = userRepository.findById(currentUserId)
+                .orElseThrow(() -> new RuntimeException("사용자 정보를 찾을 수 없습니다."));
+
+        Employee employee = employeeRepository.findByEmployeeNo(user.getEmployeeNo())
+                .orElseThrow(() -> new RuntimeException("직원 정보를 찾을 수 없습니다. 사번: " + user.getEmployeeNo()));
+
+        // 2. 관리자 권한 체크
+        if(employee.getRole() != Role.ADMIN) {
+            throw new RuntimeException("관리자만 게시글 수정이 가능합니다.");
+        }
+
+        // 3. 게시글 조회 및 수정 (비즈니스 로직)
+        Board board = boardRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("해당 게시글이 없습니다."));
+
+        board.setTitle(bto.getTitle());
+        board.setContent(bto.getContent());
+
+        // @Transactional 덕분에 자동 반영됨!
+    }
 
 
 
