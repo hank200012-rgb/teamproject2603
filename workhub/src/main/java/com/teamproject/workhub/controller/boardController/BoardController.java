@@ -3,6 +3,7 @@ package com.teamproject.workhub.controller.boardController;
 
 import com.teamproject.workhub.dto.boardDto.BoardRequestDTO;
 import com.teamproject.workhub.dto.boardDto.BoardResponseDTO;
+import com.teamproject.workhub.dto.boardDto.BoardUpdateDTO;
 import com.teamproject.workhub.entity.employeeEntity.Employee;
 import com.teamproject.workhub.entity.userEntity.User;
 import com.teamproject.workhub.service.boardService.BoardService;
@@ -76,6 +77,26 @@ public class BoardController {
         BoardResponseDTO response = boardService.getBoardDetail(id);
 
         return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateBoard(@PathVariable Long id, @RequestBody  BoardUpdateDTO bto, HttpServletRequest request) throws Exception {
+
+
+        HttpSession session = request.getSession(false);
+        if(session == null || session.getAttribute("loginUser") == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("로그인이 필요합니다.");
+        }
+
+        User loginUser = (User) session.getAttribute("loginUser");
+
+
+
+        boardService.boardUpdate(id, loginUser.getId(), bto);
+
+        return ResponseEntity.ok("게시글 수정 완료!!");
+
+
     }
 
 
