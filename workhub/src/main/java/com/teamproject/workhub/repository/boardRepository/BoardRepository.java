@@ -13,4 +13,7 @@ public interface BoardRepository extends JpaRepository<Board, Long> {
     List<Board> findTop5ByImportanceOrderByCreatedAtDesc(Importance importance);
 
 
+    
+
+
 }
