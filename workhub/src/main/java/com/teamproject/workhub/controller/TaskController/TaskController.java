@@ -5,6 +5,7 @@ import com.teamproject.workhub.dto.taskDto.TaskResponseDto;
 import com.teamproject.workhub.dto.taskDto.TaskUpdateRequest;
 import com.teamproject.workhub.entity.employeeEntity.Employee;
 import com.teamproject.workhub.entity.taskEntity.Task;
+import com.teamproject.workhub.entity.taskEntity.TaskStatus;  // ⭐ 추가
 import com.teamproject.workhub.entity.userEntity.Role;
 import com.teamproject.workhub.entity.userEntity.User;
 import com.teamproject.workhub.repository.EmployeeRepository.EmployeeRepository;
@@ -96,12 +97,14 @@ public class TaskController {
                 })
                 .collect(Collectors.toList());
     }
+
     // TODO: GET    /tasks/{taskId}   작업 상세 조회
     @GetMapping("/{taskId}")
     public TaskResponseDto getTaskById(@PathVariable Long taskId) {
         Task task = taskService.getTaskById(taskId);
         return TaskResponseDto.from(task);
     }
+
     // TODO: POST   /tasks            작업 등록
     @PostMapping
     public Task createTask(
@@ -138,6 +141,7 @@ public class TaskController {
                 request.getUserId()
         );
     }
+
     // TODO: PUT    /tasks/{taskId}   작업 수정
     @PutMapping("/{taskId}")
     public TaskResponseDto updateTask(
@@ -146,12 +150,41 @@ public class TaskController {
         Task updatedTask = taskService.updateTask(taskId, request);
         return TaskResponseDto.from(updatedTask);
     }
+
     // TODO: DELETE /tasks/{taskId}   작업 삭제
     @DeleteMapping("/{taskId}")
-    public ResponseEntity<String> deleteTask(@PathVariable Long taskId) {
+    public ResponseEntity<String> deleteTask(
+            @PathVariable Long taskId,
+            HttpServletRequest httpRequest) {  // ⭐ HttpServletRequest 추가
+
+        // 1. 세션에서 로그인 사용자 정보 가져오기
+        HttpSession session = httpRequest.getSession(false);
+        if (session == null || session.getAttribute("loginUser") == null) {
+            throw new IllegalArgumentException("로그인이 필요합니다.");
+        }
+
+        User loginUser = (User) session.getAttribute("loginUser");
+
+        // 2. 업무 조회
+        Task task = taskService.getTaskById(taskId);
+
+        // 3. 권한 체크 (USER면 본인 업무만 삭제 가능)
+        // ⭐ 보안: 프론트엔드 우회 방지를 위해 백엔드에서 다시 확인
+        if (loginUser.getRole() == Role.USER) {
+            Employee loginEmployee = employeeRepository.findByUser(loginUser)
+                    .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
+
+            if (!task.getEmployeeId().equals(loginEmployee.getId())) {
+                throw new IllegalArgumentException("본인의 업무만 삭제할 수 있습니다.");
+            }
+        }
+        // ADMIN이면 모든 업무 삭제 가능
+
+        // 4. 삭제
         taskService.deleteTask(taskId);
-        return ResponseEntity.ok("タスクが削除されました");
+        return ResponseEntity.ok("업무가 삭제되었습니다.");
     }
+
     @PatchMapping("/{taskId}/status")
     public ResponseEntity<TaskResponseDto> updateTaskStatus(
             @PathVariable Long taskId,
@@ -184,6 +217,61 @@ public class TaskController {
         String status = request.get("status");
         TaskResponseDto response = taskService.updateTaskStatus(taskId, status);
         return ResponseEntity.ok(response);
+    }
+
+    // ⭐⭐⭐ 내 진행중 업무 조회 (최대 5개) - 새로 추가!
+    @GetMapping("/my-in-progress")
+    public ResponseEntity<List<TaskResponseDto>> getMyInProgressTasks(HttpServletRequest httpRequest) {
+        // 1. 세션에서 로그인 사용자 정보 가져오기
+        HttpSession session = httpRequest.getSession(false);
+        if (session == null || session.getAttribute("loginUser") == null) {
+            throw new IllegalArgumentException("로그인이 필요합니다.");
+        }
+
+        User loginUser = (User) session.getAttribute("loginUser");
+
+        // 2. Employee 정보 가져오기
+        Employee loginEmployee = employeeRepository.findByUser(loginUser)
+                .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
+
+        // 3. 모든 업무 조회
+        List<Task> tasks = taskService.getAllTasks();
+
+        // 4. 내 업무 중 진행중인 것만 필터링 (최대 5개)
+        List<TaskResponseDto> myInProgressTasks = tasks.stream()
+                .filter(task -> task.getEmployeeId() != null &&
+                        task.getEmployeeId().equals(loginEmployee.getId()) &&
+                        task.getStatus() == TaskStatus.IN_PROGRESS)
+                .limit(5)  // 최대 5개
+                .map(task -> {
+                    TaskResponseDto dto = TaskResponseDto.from(task);
+
+                    String assigneeName = "미지정";
+                    if (task.getEmployeeId() != null) {
+                        Employee employee = employeeRepository.findById(task.getEmployeeId())
+                                .orElse(null);
+                        if (employee != null) {
+                            assigneeName = employee.getName();
+                        }
+                    }
+
+                    return TaskResponseDto.builder()
+                            .id(dto.getId())
+                            .employeeId(dto.getEmployeeId())
+                            .userId(dto.getUserId())
+                            .departNo(dto.getDepartNo())
+                            .title(dto.getTitle())
+                            .description(dto.getDescription())
+                            .assigneeName(assigneeName)
+                            .status(dto.getStatus())
+                            .priority(dto.getPriority())
+                            .dueDate(dto.getDueDate())
+                            .createdAt(dto.getCreatedAt())
+                            .build();
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(myInProgressTasks);
     }
 
     @PutMapping("/{taskId}/assignee")
