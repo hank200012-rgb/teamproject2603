@@ -133,4 +133,17 @@ public class BoardService {
 
 
 
+    //  게시글 삭제
+
+    public void deleteBoard(Long id) {
+        if(!boardRepository.existsById(id)) {
+            throw new EntityNotFoundException("해당 게시글을 찾을 수 없습니다.");
+        }
+
+
+        boardRepository.deleteById(id);
+    }
+
+
+
 }
