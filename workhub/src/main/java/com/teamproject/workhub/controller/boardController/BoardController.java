@@ -99,5 +99,11 @@ public class BoardController {
 
     }
 
+    // 게시글 삭제"
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteBoard(@PathVariable Long id){
+        boardService.deleteBoard(id);
+        return ResponseEntity.ok("게시글 삭제 완료");
+    }
 
 }
