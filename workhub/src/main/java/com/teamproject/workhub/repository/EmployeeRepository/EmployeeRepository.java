@@ -3,6 +3,8 @@ package com.teamproject.workhub.repository.EmployeeRepository;
 import com.teamproject.workhub.entity.employeeEntity.Employee;
 import com.teamproject.workhub.entity.userEntity.Role;
 import com.teamproject.workhub.entity.userEntity.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 
@@ -15,5 +17,14 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     Optional<Employee> findByEmployeeNo(String employeeNo);
 
-    Optional<Employee> findByName(String name);
+
+    List<Employee> findByPositionContainingIgnoreCase(String position);
+
+
+
+
+
+
+
+
 }

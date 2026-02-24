@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
@@ -25,5 +27,15 @@ public class EmployeeService {
         employee.updateMyInfo(updateDto.getEmail(), updateDto.getPhone());
 
         // @Transactional 덕분에 자동으로 save() 호출됨 (Dirty Checking)
+    }
+
+
+    // 직급으로 사원 검색
+    public List<Employee> searchByPosition(String position){
+        if(position == null || position.trim().isEmpty()){
+            return employeeRepository.findAll();
+        }
+
+        return employeeRepository.findByPositionContainingIgnoreCase(position.trim());
     }
 }
