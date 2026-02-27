@@ -12,16 +12,13 @@ import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import com.teamproject.workhub.dto.userDto.PasswordChangeDto;
 import com.teamproject.workhub.service.userService.UserService;
 
-import java.util.List;
-
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/employees")
+@RequestMapping("/api/userinfo")
 public class EmployeeController {
 
     private final EmployeeRepository employeeRepository;
@@ -29,7 +26,7 @@ public class EmployeeController {
     private final UserService userService;
 
     // 내 정보 조회
-    @GetMapping("/userInfo/me")
+    @GetMapping("/me")
     public ResponseEntity<?> getMyInfo(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("loginUser") == null) {
@@ -45,8 +42,7 @@ public class EmployeeController {
     }
 
     // 내 정보 수정 (email, phone만 수정 가능)
-    @Transactional
-    @PutMapping("/me/edit")
+    @PutMapping("/me")
     public ResponseEntity<String> updateMyInfo(
             @RequestBody EmployeeUpdateDto updateDto,
             HttpServletRequest request) {
@@ -88,11 +84,5 @@ public class EmployeeController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
-    }
-
-    // 사원 검색
-    @GetMapping("/search/position")
-    public List<Employee> searchByPosition(@RequestParam String position){
-        return employeeService.searchByPosition(position);
     }
 }

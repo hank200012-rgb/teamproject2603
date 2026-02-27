@@ -5,6 +5,7 @@ import com.teamproject.workhub.service.attendanceService.AttendanceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -22,5 +23,24 @@ public class AdminAttendanceController {
     public ResponseEntity<List<AttendanceResponseDto>> getAllAttendance() {
         List<AttendanceResponseDto> attendances = attendanceService.getAllAttendance();
         return ResponseEntity.ok(attendances);
+    }
+
+    // 관리자용: 특정 사원 근태 이력 조회
+    @GetMapping("/{employeeId}")
+    public ResponseEntity<List<AttendanceResponseDto>> getAttendanceByEmployeeId(@PathVariable Long employeeId) {
+        List<AttendanceResponseDto> attendances = attendanceService.getAttendanceByEmployeeId(employeeId);
+        return ResponseEntity.ok(attendances);
+    }
+
+    // 관리자용: 오늘 출근한 사원 조회
+    @GetMapping("/today")
+    public ResponseEntity<List<AttendanceResponseDto>> getTodayAttendance() {
+        return ResponseEntity.ok(attendanceService.getAllTodayAttendance());
+    }
+
+    // 관리자용: 오늘 출근자 수 조회
+    @GetMapping("/today/count")
+    public ResponseEntity<Long> getTodayCount() {
+        return ResponseEntity.ok(attendanceService.getTodayCount());
     }
 }

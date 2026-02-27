@@ -1,9 +1,7 @@
 package com.teamproject.workhub.controller.boardController;
 
-
 import com.teamproject.workhub.dto.boardDto.BoardRequestDTO;
 import com.teamproject.workhub.dto.boardDto.BoardResponseDTO;
-import com.teamproject.workhub.dto.boardDto.BoardUpdateDTO;
 import com.teamproject.workhub.entity.employeeEntity.Employee;
 import com.teamproject.workhub.entity.userEntity.User;
 import com.teamproject.workhub.service.boardService.BoardService;
@@ -21,19 +19,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BoardController {
 
-
     private final BoardService boardService;
-
-
 
     @PostMapping("/add")
     public ResponseEntity<String> createBoard(
-            @RequestBody BoardRequestDTO dto, HttpServletRequest request
-    ) {
+            @RequestBody BoardRequestDTO dto, HttpServletRequest request) {
 
         HttpSession session = request.getSession(false);
 
-        if(session == null || session.getAttribute("loginUser") == null) {
+        if (session == null || session.getAttribute("loginUser") == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("로그인이 필요합니다.");
         }
 
@@ -45,30 +39,27 @@ public class BoardController {
 
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                    .body(e.getMessage());  // "관리자만 등록 가능합니다."
+                    .body(e.getMessage()); // "관리자만 등록 가능합니다."
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
-
-
     // 게시글 전체 조회
 
     @GetMapping("/list")
     public ResponseEntity<List<BoardResponseDTO>> getAllBoards() {
-            List<BoardResponseDTO> notices = boardService.getAllBoards();
+        List<BoardResponseDTO> notices = boardService.getAllBoards();
 
-            return ResponseEntity.ok(notices);
+        return ResponseEntity.ok(notices);
     }
 
-
+    // 중요/최신 게시글 조회 (대시보드용)
     @GetMapping("/importance")
-    public ResponseEntity<List<BoardResponseDTO>> getImportanceTopFive() {
-        List<BoardResponseDTO> fiveBoards = boardService.getImportanceTopFive();
-        return ResponseEntity.ok(fiveBoards);
+    public ResponseEntity<List<BoardResponseDTO>> getImportanceBoards() {
+        List<BoardResponseDTO> notices = boardService.getAllBoards();
+        return ResponseEntity.ok(notices);
     }
-
 
     // 게시글 상세 조회
     @GetMapping("/{id}")
@@ -77,33 +68,6 @@ public class BoardController {
         BoardResponseDTO response = boardService.getBoardDetail(id);
 
         return ResponseEntity.ok(response);
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<String> updateBoard(@PathVariable Long id, @RequestBody  BoardUpdateDTO bto, HttpServletRequest request) throws Exception {
-
-
-        HttpSession session = request.getSession(false);
-        if(session == null || session.getAttribute("loginUser") == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("로그인이 필요합니다.");
-        }
-
-        User loginUser = (User) session.getAttribute("loginUser");
-
-
-
-        boardService.boardUpdate(id, loginUser.getId(), bto);
-
-        return ResponseEntity.ok("게시글 수정 완료!!");
-
-
-    }
-
-    // 게시글 삭제"
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteBoard(@PathVariable Long id){
-        boardService.deleteBoard(id);
-        return ResponseEntity.ok("게시글 삭제 완료");
     }
 
 }
