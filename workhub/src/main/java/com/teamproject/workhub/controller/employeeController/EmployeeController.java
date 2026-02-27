@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import com.teamproject.workhub.dto.userDto.PasswordChangeDto;
 import com.teamproject.workhub.service.userService.UserService;
@@ -44,6 +45,7 @@ public class EmployeeController {
     }
 
     // 내 정보 수정 (email, phone만 수정 가능)
+    @Transactional
     @PutMapping("/me/edit")
     public ResponseEntity<String> updateMyInfo(
             @RequestBody EmployeeUpdateDto updateDto,

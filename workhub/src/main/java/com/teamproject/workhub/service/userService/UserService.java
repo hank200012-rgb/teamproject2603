@@ -72,7 +72,7 @@ public class UserService {
     }
 
     // 2. 사원 로그인 (성공 시 시간 업데이트 )
-    // 나중에 비밀번호 변경
+
 
     @jakarta.transaction.Transactional
     public User login(LoginRequest request) {
