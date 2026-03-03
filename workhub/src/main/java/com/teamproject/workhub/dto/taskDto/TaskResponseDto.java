@@ -21,10 +21,9 @@ public class TaskResponseDto {
     private Long departNo;
     private String title;
     private String description;
-    private String assigneeName;  // ⭐ 추가!
     private TaskStatus status;
     private Integer priority;
-    private LocalDate dueDate;    // ⭐ 추가!
+    private LocalDate dueDate;
     private LocalDateTime createdAt;
 
     // Entity → DTO 변환 메서드
@@ -38,9 +37,8 @@ public class TaskResponseDto {
                 .description(task.getDescription())
                 .status(task.getStatus())
                 .priority(task.getPriority())
-                .dueDate(task.getDueDate())  // ⭐ 추가!
+                .dueDate(task.getDueDate())
                 .createdAt(task.getCreatedAt())
                 .build();
     }
 }
-

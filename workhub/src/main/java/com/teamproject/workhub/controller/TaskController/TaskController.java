@@ -5,15 +5,14 @@ import com.teamproject.workhub.dto.taskDto.TaskResponseDto;
 import com.teamproject.workhub.dto.taskDto.TaskUpdateRequest;
 import com.teamproject.workhub.entity.employeeEntity.Employee;
 import com.teamproject.workhub.entity.taskEntity.Task;
-import com.teamproject.workhub.entity.taskEntity.TaskStatus;  // ⭐ 추가
 import com.teamproject.workhub.entity.userEntity.Role;
 import com.teamproject.workhub.entity.userEntity.User;
 import com.teamproject.workhub.repository.EmployeeRepository.EmployeeRepository;
 import com.teamproject.workhub.service.taskService.TaskService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,81 +39,71 @@ public class TaskController {
         return "TaskController OK";
     }
 
-
-    // TODO: GET    /tasks            작업 목록 조회
+    // TODO: GET /tasks 작업 목록 조회
     @GetMapping
-    public List<TaskResponseDto> getAllTasks(HttpServletRequest httpRequest) {  // ⭐ HttpServletRequest 추가
-        // 1. 세션에서 로그인 사용자 정보 가져오기
+    public ResponseEntity<?> getAllTasks(
+            @RequestParam(name = "scope", required = false) String scope,
+            HttpServletRequest httpRequest) {
+        // 1. 세션에서 로그인한 사용자 정보 가져오기
         HttpSession session = httpRequest.getSession(false);
         if (session == null || session.getAttribute("loginUser") == null) {
-            throw new IllegalArgumentException("로그인이 필요합니다.");
+            return ResponseEntity.status(401).body("로그인이 필요합니다.");
         }
 
         User loginUser = (User) session.getAttribute("loginUser");
+        List<Task> tasks;
 
-        // 2. 모든 업무 조회
-        List<Task> tasks = taskService.getAllTasks();
+        // 2. 권한 및 스코프에 따라 다른 목록 반환
+        if (loginUser.getRole() == Role.ADMIN && "all".equals(scope)) {
+            // 관리자: 명시적으로 전체 조회를 요청한 경우에만 모든 업무 반환
+            tasks = taskService.getAllTasks();
+        } else {
+            // 본인의 개인 업무만 조회
+            Employee loginEmployee = employeeRepository.findByUser(loginUser).orElse(null);
 
-        // 3. USER면 자기 업무만 필터링
-        if (loginUser.getRole() == Role.USER) {
-            Employee loginEmployee = employeeRepository.findByUser(loginUser)
-                    .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
-
-            tasks = tasks.stream()
-                    .filter(task -> task.getEmployeeId() != null &&
-                            task.getEmployeeId().equals(loginEmployee.getId()))
-                    .collect(Collectors.toList());
+            if (loginEmployee != null) {
+                // 사원 정보가 있으면 해당 사원ID로 필터링
+                tasks = taskService.getTasksByEmployeeId(loginEmployee.getEmployeeId());
+            } else {
+                // 사원 정보가 없는 경우 (예: 특수 관리자 계정 등) - 본인이 직접 연관된 업무만 (UserId 기반)
+                // 만약 완전한 격리를 원한다면 Collections.emptyList()를 반환해도 됨
+                tasks = taskService.getAllTasks().stream()
+                        .filter(t -> loginUser.getId().equals(t.getUserId()))
+                        .filter(t -> t.getEmployeeId() == null) // 담당자가 없는 경우만 본인거로 간주
+                        .collect(Collectors.toList());
+            }
         }
-        // ADMIN이면 모든 업무 반환
 
-        // 4. DTO 변환
-        return tasks.stream()
-                .map(task -> {
-                    TaskResponseDto dto = TaskResponseDto.from(task);
-
-                    String assigneeName = "미지정";
-                    if (task.getEmployeeId() != null) {
-                        Employee employee = employeeRepository.findById(task.getEmployeeId())
-                                .orElse(null);
-                        if (employee != null) {
-                            assigneeName = employee.getName();
-                        }
-                    }
-
-                    return TaskResponseDto.builder()
-                            .id(dto.getId())
-                            .employeeId(dto.getEmployeeId())
-                            .userId(dto.getUserId())
-                            .departNo(dto.getDepartNo())
-                            .title(dto.getTitle())
-                            .description(dto.getDescription())
-                            .assigneeName(assigneeName)
-                            .status(dto.getStatus())
-                            .priority(dto.getPriority())
-                            .dueDate(dto.getDueDate())
-                            .createdAt(dto.getCreatedAt())
-                            .build();
-                })
+        List<TaskResponseDto> result = tasks.stream()
+                .map(TaskResponseDto::from)
                 .collect(Collectors.toList());
+
+        return ResponseEntity.ok(result);
     }
 
-    // TODO: GET    /tasks/{taskId}   작업 상세 조회
+    // TODO: GET /tasks/{taskId} 작업 상세 조회
     @GetMapping("/{taskId}")
     public TaskResponseDto getTaskById(@PathVariable Long taskId) {
         Task task = taskService.getTaskById(taskId);
         return TaskResponseDto.from(task);
     }
 
-    // TODO: POST   /tasks            작업 등록
+    // TODO: POST /tasks 작업 등록
     @PostMapping
-    public Task createTask(
+    public ResponseEntity<?> createTask(
             @RequestBody TaskCreateRequest request,
-            HttpServletRequest httpRequest) {  // ← HttpServletRequest 추가!
+            HttpServletRequest httpRequest) { // ← HttpServletRequest 추가!
+
+        // DEBUG
+        System.out.println("=== CREATE TASK DEBUG ===");
+        System.out.println("Title: " + request.getTitle());
+        System.out.println("DueDate: " + request.getDueDate());
+        System.out.println("EmployeeId: " + request.getEmployeeId());
 
         // 1. 세션에서 로그인한 사용자 정보 가져오기
         HttpSession session = httpRequest.getSession(false);
         if (session == null || session.getAttribute("loginUser") == null) {
-            throw new IllegalArgumentException("로그인이 필요합니다.");
+            return ResponseEntity.status(401).body("로그인이 필요합니다.");
         }
 
         User loginUser = (User) session.getAttribute("loginUser");
@@ -122,156 +111,68 @@ public class TaskController {
         // 2. 권한 체크
         if (loginUser.getRole() != Role.ADMIN) {
             // 일반 사용자: 본인 employeeId만 가능
-
-            // User로부터 Employee 정보 가져오기
             Employee loginEmployee = employeeRepository.findByUser(loginUser)
                     .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
 
-            if (!request.getEmployeeId().equals(loginEmployee.getId())) {
+            if (request.getEmployeeId() == null) {
+                request.setEmployeeId(loginEmployee.getEmployeeId());
+            } else if (!request.getEmployeeId().equals(loginEmployee.getEmployeeId())) {
                 throw new IllegalArgumentException("본인에게만 업무를 할당할 수 있습니다.");
+            }
+
+            if (request.getUserId() == null) {
+                request.setUserId(loginUser.getId());
             }
         }
         // 관리자는 모든 employeeId 가능 (체크 안 함)
 
-        return taskService.createTask(
-                request.getTitle(),
-                request.getDescription(),
-                request.getDueDate(),
-                request.getEmployeeId(),
-                request.getUserId()
-        );
+        try {
+            Task created = taskService.createTask(
+                    request.getTitle(),
+                    request.getDescription(),
+                    request.getDueDate(),
+                    request.getEmployeeId(),
+                    request.getUserId());
+
+            return ResponseEntity.ok(TaskResponseDto.from(created));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("일정 등록 중 서버 오류가 발생했습니다: " + e.getMessage());
+        }
     }
 
-    // TODO: PUT    /tasks/{taskId}   작업 수정
+    // TODO: PUT /tasks/{taskId} 작업 수정
     @PutMapping("/{taskId}")
     public TaskResponseDto updateTask(
             @PathVariable Long taskId,
             @RequestBody TaskUpdateRequest request) {
+        System.out.println("=== UPDATE TASK DEBUG ===");
+        System.out.println("TaskId: " + taskId);
+        System.out.println("Title: " + request.getTitle());
+        System.out.println("DueDate: " + request.getDueDate());
+        System.out.println("Status: " + request.getStatus());
         Task updatedTask = taskService.updateTask(taskId, request);
         return TaskResponseDto.from(updatedTask);
     }
 
-    // TODO: DELETE /tasks/{taskId}   작업 삭제
+    // TODO: DELETE /tasks/{taskId} 작업 삭제
     @DeleteMapping("/{taskId}")
-    public ResponseEntity<String> deleteTask(
-            @PathVariable Long taskId,
-            HttpServletRequest httpRequest) {  // ⭐ HttpServletRequest 추가
-
-        // 1. 세션에서 로그인 사용자 정보 가져오기
-        HttpSession session = httpRequest.getSession(false);
-        if (session == null || session.getAttribute("loginUser") == null) {
-            throw new IllegalArgumentException("로그인이 필요합니다.");
-        }
-
-        User loginUser = (User) session.getAttribute("loginUser");
-
-        // 2. 업무 조회
-        Task task = taskService.getTaskById(taskId);
-
-        // 3. 권한 체크 (USER면 본인 업무만 삭제 가능)
-        // ⭐ 보안: 프론트엔드 우회 방지를 위해 백엔드에서 다시 확인
-        if (loginUser.getRole() == Role.USER) {
-            Employee loginEmployee = employeeRepository.findByUser(loginUser)
-                    .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
-
-            if (!task.getEmployeeId().equals(loginEmployee.getId())) {
-                throw new IllegalArgumentException("본인의 업무만 삭제할 수 있습니다.");
-            }
-        }
-        // ADMIN이면 모든 업무 삭제 가능
-
-        // 4. 삭제
+    public ResponseEntity<String> deleteTask(@PathVariable Long taskId) {
+        System.out.println("=== DELETE TASK DEBUG ===");
+        System.out.println("TaskId: " + taskId);
         taskService.deleteTask(taskId);
-        return ResponseEntity.ok("업무가 삭제되었습니다.");
+        System.out.println("Task deleted successfully");
+        return ResponseEntity.ok("タスクが削除されました");
     }
 
     @PatchMapping("/{taskId}/status")
     public ResponseEntity<TaskResponseDto> updateTaskStatus(
             @PathVariable Long taskId,
-            @RequestBody Map<String, String> request,
-            HttpServletRequest httpRequest) {  // ⭐ HttpServletRequest 추가
-
-        // 1. 세션에서 로그인 사용자 정보 가져오기
-        HttpSession session = httpRequest.getSession(false);
-        if (session == null || session.getAttribute("loginUser") == null) {
-            throw new IllegalArgumentException("로그인이 필요합니다.");
-        }
-
-        User loginUser = (User) session.getAttribute("loginUser");
-
-        // 2. 업무 조회
-        Task task = taskService.getTaskById(taskId);
-
-        // 3. 권한 체크 (USER면 본인 업무만)
-        if (loginUser.getRole() == Role.USER) {
-            Employee loginEmployee = employeeRepository.findByUser(loginUser)
-                    .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
-
-            if (!task.getEmployeeId().equals(loginEmployee.getId())) {
-                throw new IllegalArgumentException("본인의 업무만 상태를 변경할 수 있습니다.");
-            }
-        }
-        // ADMIN이면 모든 업무 변경 가능
-
-        // 4. 상태 변경
+            @RequestBody Map<String, String> request) {
         String status = request.get("status");
         TaskResponseDto response = taskService.updateTaskStatus(taskId, status);
         return ResponseEntity.ok(response);
-    }
-
-    // ⭐⭐⭐ 내 진행중 업무 조회 (최대 5개) - 새로 추가!
-    @GetMapping("/my-in-progress")
-    public ResponseEntity<List<TaskResponseDto>> getMyInProgressTasks(HttpServletRequest httpRequest) {
-        // 1. 세션에서 로그인 사용자 정보 가져오기
-        HttpSession session = httpRequest.getSession(false);
-        if (session == null || session.getAttribute("loginUser") == null) {
-            throw new IllegalArgumentException("로그인이 필요합니다.");
-        }
-
-        User loginUser = (User) session.getAttribute("loginUser");
-
-        // 2. Employee 정보 가져오기
-        Employee loginEmployee = employeeRepository.findByUser(loginUser)
-                .orElseThrow(() -> new IllegalArgumentException("사원 정보를 찾을 수 없습니다."));
-
-        // 3. 모든 업무 조회
-        List<Task> tasks = taskService.getAllTasks();
-
-        // 4. 내 업무 중 진행중인 것만 필터링 (최대 5개)
-        List<TaskResponseDto> myInProgressTasks = tasks.stream()
-                .filter(task -> task.getEmployeeId() != null &&
-                        task.getEmployeeId().equals(loginEmployee.getId()) &&
-                        task.getStatus() == TaskStatus.IN_PROGRESS)
-                .limit(5)  // 최대 5개
-                .map(task -> {
-                    TaskResponseDto dto = TaskResponseDto.from(task);
-
-                    String assigneeName = "미지정";
-                    if (task.getEmployeeId() != null) {
-                        Employee employee = employeeRepository.findById(task.getEmployeeId())
-                                .orElse(null);
-                        if (employee != null) {
-                            assigneeName = employee.getName();
-                        }
-                    }
-
-                    return TaskResponseDto.builder()
-                            .id(dto.getId())
-                            .employeeId(dto.getEmployeeId())
-                            .userId(dto.getUserId())
-                            .departNo(dto.getDepartNo())
-                            .title(dto.getTitle())
-                            .description(dto.getDescription())
-                            .assigneeName(assigneeName)
-                            .status(dto.getStatus())
-                            .priority(dto.getPriority())
-                            .dueDate(dto.getDueDate())
-                            .createdAt(dto.getCreatedAt())
-                            .build();
-                })
-                .collect(Collectors.toList());
-
-        return ResponseEntity.ok(myInProgressTasks);
     }
 
     @PutMapping("/{taskId}/assignee")
