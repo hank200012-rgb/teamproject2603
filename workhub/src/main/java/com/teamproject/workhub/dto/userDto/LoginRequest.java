@@ -9,5 +9,6 @@ import lombok.Setter;
 public class LoginRequest {
     private String employeeNo;
     private String password;
+    private boolean mustChangePassword;
 
 }

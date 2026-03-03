@@ -1,6 +1,6 @@
 package com.teamproject.workhub.service.userService;
 
-import com.teamproject.workhub.dto.employeeDto.AdminEmployeeUpdateRequest;
+
 import com.teamproject.workhub.dto.employeeDto.EmployeeRequest;
 import com.teamproject.workhub.dto.userDto.LoginRequest;
 import com.teamproject.workhub.dto.userDto.RegisterRequest;
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+
 @Service
 @RequiredArgsConstructor
 public class UserService {
@@ -30,7 +31,7 @@ public class UserService {
 
     // 1. 사원 등록 (무조건 USER, 비번 1111)
 
-    @jakarta.transaction.Transactional
+    @Transactional
     public void registerUser(RegisterRequest request) {
         if (userRepository.existsByEmployeeNo(request.getEmployeeNo())) {
             throw new IllegalArgumentException("이미 존재하는 사번입니다.");
@@ -44,16 +45,22 @@ public class UserService {
                 .mustChangePassword(true)
                 .build();
 
+        System.out.println("========== DEBUG ==========");
+        System.out.println("User role: " + user.getRole());
+        System.out.println("Role is null? " + (user.getRole() == null));
+        System.out.println("===========================");
+
         User savedUser = userRepository.save(user);
 
-        Department dept = departmentRepository.findById(request.getDepartNo())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 부서 코드입니다."));
+
+        Department dept = departmentRepository.findById(request.getDepartNo()).orElseThrow(() -> new IllegalArgumentException("존재하지 않는 부서 코드입니다."));
 
         Employee employee = Employee.builder()
                 .user(savedUser)
                 .employeeNo(request.getEmployeeNo())
                 .name(request.getName())
                 .department(dept)
+                .role(Role.USER)
                 .email(request.getEmail())
                 .phone(request.getPhone())
                 .position(request.getPosition())
@@ -65,9 +72,9 @@ public class UserService {
     }
 
     // 2. 사원 로그인 (성공 시 시간 업데이트 )
-    // 나중에 비밀번호 변경
 
-    @jakarta.transaction.Transactional
+
+    @Transactional
     public User login(LoginRequest request) {
         User user = userRepository.findByEmployeeNo(request.getEmployeeNo()).orElse(null);
 
@@ -78,6 +85,7 @@ public class UserService {
         return user;
     }
 
+
     // 전체 사원 목록
 
     public List<Employee> getAllEmployee() {
@@ -85,9 +93,11 @@ public class UserService {
 
     }
 
-    // 비밀번호 초기화
+
+    // 비밀번호 초기화 관리자만 가능
     public String resetPassword(Long id) {
         Optional<User> user = userRepository.findById(id);
+
 
         if (user.isPresent()) {
             User userPassword = user.get();
@@ -100,8 +110,10 @@ public class UserService {
 
     }
 
-    // 비밀번호 변경 (본인만 가능)
-    @jakarta.transaction.Transactional
+
+
+    //비밀번호 변경 (본인만 가능)
+    @Transactional
     public void changePassword(User loginUser, String currentPassword, String newPassword) {
 
         User user = userRepository.findById(loginUser.getId())
@@ -119,38 +131,5 @@ public class UserService {
         user.changePassword(encodedNewPassword);
 
         loginUser.setMustChangePassword(false);
-    }
-
-    // 내 정보 수정 (이메일, 전화번호)
-    @jakarta.transaction.Transactional
-    public void updateUserInfo(User loginUser, EmployeeRequest request) {
-        Employee employee = employeeRepository.findByUser(loginUser)
-                .orElseThrow(() -> new RuntimeException("사원 정보를 찾을 수 없습니다."));
-
-        employee.updateMyInfo(request.getEmail(), request.getPhone());
-    }
-
-    public User findByEmployeeNo(String employeeNo) {
-        return userRepository.findByEmployeeNo(employeeNo)
-                .orElseThrow(() -> new RuntimeException("사용자를 찾을 수 없습니다."));
-    }
-
-    // 관리자용: 사원 정보 수정
-    @jakarta.transaction.Transactional
-    public void updateEmployeeByAdmin(Long employeeId, AdminEmployeeUpdateRequest request) {
-        Employee employee = employeeRepository.findById(employeeId)
-                .orElseThrow(() -> new RuntimeException("사원 정보를 찾을 수 없습니다."));
-
-        Department dept = departmentRepository.findById(request.getDepartNo())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 부서 코드입니다."));
-
-        employee.setName(request.getName());
-        employee.setEmail(request.getEmail());
-        employee.setPhone(request.getPhone());
-        employee.setPosition(request.getPosition());
-        employee.setJoinDate(request.getJoinDate());
-        employee.setDepartment(dept);
-
-        employeeRepository.save(employee);
     }
 }

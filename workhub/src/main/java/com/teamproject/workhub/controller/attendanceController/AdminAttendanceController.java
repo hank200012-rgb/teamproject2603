@@ -25,22 +25,23 @@ public class AdminAttendanceController {
         return ResponseEntity.ok(attendances);
     }
 
-    // 관리자용: 특정 사원 근태 이력 조회
-    @GetMapping("/{employeeId}")
-    public ResponseEntity<List<AttendanceResponseDto>> getAttendanceByEmployeeId(@PathVariable Long employeeId) {
-        List<AttendanceResponseDto> attendances = attendanceService.getAttendanceByEmployeeId(employeeId);
+
+    //관리자용 : 특정 사원 근태 이력 조회
+
+    @GetMapping("/employee/{id}")
+
+    public ResponseEntity<List<AttendanceResponseDto>> getEmployeeAttendance(@PathVariable  Long id) {
+        List<AttendanceResponseDto> attendances = attendanceService.getEmployeeAttendance(id);
+
         return ResponseEntity.ok(attendances);
     }
 
-    // 관리자용: 오늘 출근한 사원 조회
-    @GetMapping("/today")
-    public ResponseEntity<List<AttendanceResponseDto>> getTodayAttendance() {
-        return ResponseEntity.ok(attendanceService.getAllTodayAttendance());
-    }
 
-    // 관리자용: 오늘 출근자 수 조회
-    @GetMapping("/today/count")
-    public ResponseEntity<Long> getTodayCount() {
-        return ResponseEntity.ok(attendanceService.getTodayCount());
+    // 오늘 출근 인원 수
+
+    @GetMapping("/today-list")
+    public ResponseEntity<List<AttendanceResponseDto>> getTodayAttendanceList() {
+        List<AttendanceResponseDto> result = attendanceService.getTodayAttendanceList();
+        return ResponseEntity.ok(result);
     }
 }
