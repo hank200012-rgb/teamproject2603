@@ -16,9 +16,9 @@ const statusStyles = {
 export default function EmployeeAttendance() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const location = useLocation(); // ✅ 리액트 라우터의 state 데이터를 가져옴
+    const location = useLocation(); 
 
-    // ✅ 전달받은 state가 있으면 사용하고, 없으면 빈 객체 할당
+    
     const empInfo = location.state || {}; 
     const [records, setRecords] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -41,7 +41,7 @@ export default function EmployeeAttendance() {
 
     return (
         <div className="max-w-6xl mx-auto p-8 animate-in fade-in duration-700">
-            {/* 상단 헤더: 사원 목록에서 넘겨받은 이름을 즉시 표시 */}
+         
             <div className="flex items-center justify-between mb-10">
                 <div className="flex items-center gap-6 text-left">
                     <button 
@@ -53,10 +53,10 @@ export default function EmployeeAttendance() {
                     <div>
                         <div className="flex items-center gap-3 mb-1">
                             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-                                {/* ✅ 넘겨받은 이름이 있으면 이름 표시, 없으면 기본 메시지 */}
+                                
                                 {empInfo.name ? `${empInfo.name} 님의 근무 기록` : "사원 근무 기록"}
                             </h2>
-                            {/* ✅ 넘겨받은 사번이 있으면 바로 표시 */}
+                            
                             <span className="px-3 py-1 bg-blue-600 text-white rounded-lg text-[10px] font-black tracking-widest flex items-center gap-1.5 shadow-sm">
                                 <User className="w-3 h-3" /> {empInfo.employeeNo || `ID:${id}`}
                             </span>
@@ -71,7 +71,7 @@ export default function EmployeeAttendance() {
                 </div>
             </div>
 
-            {/* 메인 리스트 카드 */}
+            
             <div className="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
                 <div className="p-8">
                     {loading ? (

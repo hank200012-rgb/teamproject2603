@@ -10,7 +10,7 @@ import DashboardLayout from './page1/Dashboard1.jsx';
 import HomeDashboard from './page1/HomeDashboard.jsx';
 
 // 게시판 관련
-import BoardList from './board/boardList';
+import BoardList from './board/BoardList.jsx';
 import BoardDetail from './board/BoardDetail';
 import BoardUpdate from './board/BoardUpdate.jsx';
 import BoardAdd from './board/BoardAdd.jsx';

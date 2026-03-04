@@ -89,7 +89,7 @@ export default function EmployeeManagement() {
 
     return (
         <div className="flex flex-col gap-8 p-8 bg-slate-50/50 min-h-screen animate-in fade-in duration-700 text-left">
-            {/* 상단 헤더 섹션 */}
+        
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm">
                 <div className="space-y-2">
                     <div className="flex items-center gap-3">
@@ -108,7 +108,7 @@ export default function EmployeeManagement() {
                 </button>
             </div>
 
-            {/* 리스트 테이블 카드 */}
+          
             <div className="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
                 <div className="p-8 border-b border-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/30">
                     <div className="flex items-center gap-3">

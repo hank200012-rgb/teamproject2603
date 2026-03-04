@@ -31,11 +31,11 @@ const Employee = () => {
       });
 
       setSearchList(res.data);
-      setIsSearching(true); // ✅ 검색모드 ON → 전체 리스트 숨김
+      setIsSearching(true);
     } catch (e) {
       console.error("검색 실패", e);
       setSearchList([]);
-      setIsSearching(true); // 검색은 했는데 결과 없음도 표현하려면 true 유지
+      setIsSearching(true); 
     }
   };
 

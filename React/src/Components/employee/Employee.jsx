@@ -20,7 +20,7 @@ const Employee = () => {
     fetchData();
   }, []);
 
-  // 검색 실행
+
   const handleSearch = async (position) => {
     const keyword = position?.trim();
     if (!keyword) return;
@@ -31,11 +31,11 @@ const Employee = () => {
       });
 
       setSearchList(res.data);
-      setIsSearching(true); // ✅ 검색모드 ON → 전체 리스트 숨김
+      setIsSearching(true); 
     } catch (e) {
       console.error("검색 실패", e);
       setSearchList([]);
-      setIsSearching(true); // 검색은 했는데 결과 없음도 표현하려면 true 유지
+      setIsSearching(true); 
     }
   };
 
@@ -45,22 +45,22 @@ const Employee = () => {
     setSearchList([]);
   };
 
-  // 화면에 뿌릴 데이터: 검색중이면 searchList, 아니면 employee
+  
   const rows = (isSearching ? searchList : employee).filter(
     (emp) => emp.role !== "ADMIN" && emp.position !== "관리자"
   );
 
   return (
     <div>
-      {/* ✅ 검색 컴포넌트 */}
+     
       <SearchBar onSearch={handleSearch} onReset={handleReset} />
 
-      {/* ✅ 검색 결과 없음 메시지 (검색했을 때만) */}
+      
       {isSearching && rows.length === 0 && (
         <div style={{ padding: "0 20px" }}>검색 결과가 없습니다.</div>
       )}
 
-      {/* ✅ 테이블은 rows 있을 때만 */}
+      
       {rows.length > 0 && (
         <div style={{ padding: "20px" }}>
           <table

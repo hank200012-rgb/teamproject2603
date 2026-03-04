@@ -7,10 +7,10 @@ import Appendance from '../AttendancePanel';
 const MainContent = () => {
     return (
         <div className="space-y-6">
-            {/* 상단 섹션: 출퇴근 체크(1) & 주간 근무시간(2) */}
+           
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                {/* [1] 출퇴근 체크 위젯 */}
+               
                 <div className="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm h-[420px] flex flex-col justify-between">
                     <div>
                         <h3 className="text-lg font-black text-slate-900">출퇴근 체크</h3>
@@ -31,7 +31,7 @@ const MainContent = () => {
                     </div>
                 </div>
 
-                {/* [2] 주간 근무시간 위젯 */}
+               
                 <div className="lg:col-span-2 bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm h-[420px] flex flex-col">
                     <div className="flex items-center justify-between">
                         <h3 className="text-lg font-black text-slate-900">주간 근무시간</h3>

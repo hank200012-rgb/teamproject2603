@@ -82,10 +82,9 @@ const HomeDashboard = () => {
 
     return (
         <div className="space-y-6 animate-in fade-in duration-500">
-            {/* 상단 통계 카드 섹션 */}
-            {/* 상단 통계 카드 섹션 */}
+           
             <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
-                {/* 오늘 출근 */}
+                
                 <div className='bg-white p-7 rounded-[2.5rem] border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)] flex flex-col justify-between min-h-[220px]'>
                     <div>
                         <div className="flex items-center gap-3 mb-5">
