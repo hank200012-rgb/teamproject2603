@@ -69,30 +69,21 @@ public class UserController {
     // 세션 확인
     @GetMapping("/check-login")
     public ResponseEntity<Map<String, Object>> checkLogin(HttpServletRequest request) {
-        System.out.println("================ check-login 요청 들어옴 ================");
-
-        //  세션이 있는지 확인 (false: 없으면 null 반환)
         HttpSession session = request.getSession(false);
-        //  세션 안에 유저 정보가 들어있는지 확인
-        Object loginUserObj = session.getAttribute("loginUser");
 
-        // 세션에서 User 객체 형변환
+        // null 체크 추가!
+        if (session == null || session.getAttribute("loginUser") == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        Object loginUserObj = session.getAttribute("loginUser");
         User user = (User) loginUserObj;
 
-        // User 정보로 Employee 정보 조회 (Optional 처리)
         Employee employee = employeeRepository.findByUser(user)
                 .orElseThrow(() -> new RuntimeException("사원 정보를 찾을 수 없습니다."));
 
-
-
-
-        //  응답 데이터 구성
         Map<String, Object> response = new HashMap<>();
-
-
-        // (주의) user.getEmployeeNo()가 맞는지 확인 필요. 보통은 employee.getEmployeeNo() 일 수 있음.
-        // User 엔티티에 employeeNo 필드가 있다면 그대로 두셔도 됩니다.
-        response.put("id", user.getId());                    // ← 이 줄 추가!
+        response.put("id", user.getId());
         response.put("employeeId", employee.getId());
         response.put("employeeNo", user.getEmployeeNo());
         response.put("role", user.getRole());
