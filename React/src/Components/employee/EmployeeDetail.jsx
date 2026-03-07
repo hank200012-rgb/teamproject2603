@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { User, Mail, Phone, Building2, Briefcase, CalendarDays, Hash } from 'lucide-react';
 import api from '../../api/api';
+import { useParams } from 'react-router-dom';
 
 // 내부 정보 행 컴포넌트 (가독성을 위해 분리)
 const InfoRow = ({ icon: Icon, label, value }) => (
@@ -15,19 +16,16 @@ const InfoRow = ({ icon: Icon, label, value }) => (
     </div>
 );
 
-const EmployeeDetail = ({ employeeId }) => {
+const EmployeeDetail = () => {
     const [employee, setEmployee] = useState(null);
     const [loading, setLoading] = useState(false);
+    const { id } = useParams();
 
     useEffect(() => {
-        // 부모로부터 ID가 넘어왔을 때만 API 호출 실행
-        if (!employeeId) return;
-
         const fetchDetail = async () => {
             setLoading(true);
             try {
-                // 백엔드의 @GetMapping("/{id}") 컨트롤러와 통신
-                const response = await api.get(`/api/employees/${employeeId}`);
+                const response = await api.get(`/api/employees/${id}`);
                 setEmployee(response.data);
             } catch (error) {
                 console.error('사원 상세 정보 조회 실패:', error);
@@ -38,7 +36,7 @@ const EmployeeDetail = ({ employeeId }) => {
         };
 
         fetchDetail();
-    }, [employeeId]); // 부모가 넘겨준 ID가 바뀔 때마다 다시 실행
+    }, [id]); 
 
     // 로딩 처리
     if (loading) return (
