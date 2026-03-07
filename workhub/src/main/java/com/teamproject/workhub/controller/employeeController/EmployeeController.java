@@ -99,10 +99,8 @@ public class EmployeeController {
     // 특정 사원 상세조회
     @GetMapping("/{id}")
     public ResponseEntity<EmployeeResponseDto> employeeDetail(@PathVariable Long id) {
-        // 1. 서비스에서 DTO를 받아옴
-        EmployeeResponseDto dto = employeeService.employeeDetail(id);
-
-        // 2. 받아온 DTO를 OK 응답에 담아서 반환
-        return ResponseEntity.ok(dto);
+        // 반드시 서비스에서 반환한 DTO를 변수에 담아서 응답(ok)에 실어줘야 합니다!
+        EmployeeResponseDto responseDto = employeeService.employeeDetail(id);
+        return ResponseEntity.ok(responseDto);
     }
 }
