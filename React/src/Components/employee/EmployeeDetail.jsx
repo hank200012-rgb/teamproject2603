@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { User, Mail, Phone, Building2, Briefcase, CalendarDays, Hash } from 'lucide-react';
-import { useParams } from 'react-router-dom';
-import api from '../../api/api';
 
 const InfoRow = ({ icon: Icon, label, value }) => (
     <div className="flex items-center gap-4 py-4 border-b border-slate-50 last:border-0 group">
@@ -15,30 +13,24 @@ const InfoRow = ({ icon: Icon, label, value }) => (
     </div>
 );
 
-const EmployeeDetail = () => {
-    const { id } = useParams();
-    const [employee, setEmployee] = useState(null);
-
-    useEffect(() => {
-        api.get(`/api/employees/${id}`)
-            .then(res => setEmployee(res.data))
-            .catch(err => console.error("조회 실패:", err));
-    }, [id]);
-
-    // 데이터가 아직 없으면 아무것도 렌더링하지 않거나 간단한 메시지만 표시
-    if (!employee) return <div className="p-10 text-center text-slate-400">데이터를 불러오는 중...</div>;
+const EmployeeDetail = ({ employee }) => {
+    if (!employee || Object.keys(employee).length === 0) {
+        return <div className="p-10 text-center text-slate-400">사원 정보가 없습니다.</div>;
+    }
 
     return (
         <div className="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden mb-8">
             <div className="p-8">
-                {/* Header */}
                 <div className="flex items-center gap-5 mb-8 pb-8 border-b border-slate-100">
                     <div className="w-16 h-16 rounded-2xl bg-slate-900 flex items-center justify-center flex-shrink-0 shadow-md">
                         <User className="w-7 h-7 text-white" />
                     </div>
+
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <h2 className="text-2xl font-black text-slate-900 tracking-tight">{employee.name}</h2>
+                            <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+                                {employee.name}
+                            </h2>
                             <span className="px-3 py-1 bg-blue-600 text-white rounded-lg text-[10px] font-black tracking-widest flex items-center gap-1.5 shadow-sm">
                                 <Hash className="w-3 h-3" /> {employee.employeeNo}
                             </span>
@@ -47,13 +39,15 @@ const EmployeeDetail = () => {
                             {employee.departmentName} · {employee.position}
                         </p>
                     </div>
+
                     <div className="hidden md:flex flex-col items-end ml-auto">
                         <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">입사일</span>
-                        <span className="text-sm font-black text-slate-900 tabular-nums">{employee.joinDate}</span>
+                        <span className="text-sm font-black text-slate-900 tabular-nums">
+                            {employee.joinDate}
+                        </span>
                     </div>
                 </div>
 
-                {/* Info Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
                     <InfoRow icon={Mail} label="이메일" value={employee.email} />
                     <InfoRow icon={Phone} label="전화번호" value={employee.phone} />
