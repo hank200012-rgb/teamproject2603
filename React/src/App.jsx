@@ -66,7 +66,6 @@ function App() {
             <Route path='admin' element={<AdminDashboard />} />
             <Route path='employees' element={<EmployeeManagement />} />
             <Route path='department' element={<DepartmentManagement />} />
-            <Route path="/employees/main" element={<EmployeeMain />} />
             <Route path='/dashboard1/employee/:id/attendance' element={<EmployeeAttendance/>}/>
             <Route path='/dashboard1/employee/:id' element={<EmployeeDetail/>}/>
           </Route>

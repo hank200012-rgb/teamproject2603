@@ -44,7 +44,7 @@ export default function EmployeeAttendance() {
     return (
         <div className="max-w-6xl mx-auto p-8 animate-in fade-in duration-700">
 
-            <EmployeeDetail employeeId={id} />
+            <EmployeeDetail />
          
             <div className="flex items-center justify-between mb-10">
                 <div className="flex items-center gap-6 text-left">
