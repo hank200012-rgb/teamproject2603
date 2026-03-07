@@ -95,4 +95,11 @@ public class EmployeeController {
     public List<Employee> searchByPosition(@RequestParam String position){
         return employeeService.searchByPosition(position);
     }
+
+    // 특정 사원 상세조회
+    @GetMapping("{id}")
+    public ResponseEntity<?> employeeDetail(@PathVariable Long id){
+        employeeService.employeeDetail(id);
+        return ResponseEntity.ok("사원 정보 조회");
+    }
 }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { User, Mail, Phone, Building2, Briefcase, CalendarDays, Hash } from 'lucide-react';
 import api from '../../api/api';
+import { useParams } from 'react-router-dom';
 
 const InfoRow = ({ icon: Icon, label, value }) => (
     <div className="flex items-center gap-4 py-4 border-b border-slate-50 last:border-0 group">
@@ -17,11 +18,12 @@ const InfoRow = ({ icon: Icon, label, value }) => (
 const EmployeeDetail = () => {
     const [employeeDetail, setEmployeeDetail] = useState(null);
     const [loading, setLoading] = useState(true);
+    const { id } = useParams();
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await api.get('/api/employees/userInfo/me');
+                const response = await api.get(`/api/employees/${id}`);
                 setEmployeeDetail(response.data);
             } catch (error) {
                 console.error("데이터 가져오기 실패: ", error);

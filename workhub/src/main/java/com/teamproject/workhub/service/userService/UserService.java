@@ -2,6 +2,7 @@ package com.teamproject.workhub.service.userService;
 
 
 import com.teamproject.workhub.dto.employeeDto.EmployeeRequest;
+import com.teamproject.workhub.dto.employeeDto.EmployeeResponseDto;
 import com.teamproject.workhub.dto.userDto.LoginRequest;
 import com.teamproject.workhub.dto.userDto.RegisterRequest;
 import com.teamproject.workhub.entity.DepartmentEntity.Department;
@@ -11,6 +12,7 @@ import com.teamproject.workhub.entity.userEntity.User;
 import com.teamproject.workhub.repository.EmployeeRepository.EmployeeRepository;
 import com.teamproject.workhub.repository.departmentRepository.DepartmentRepository;
 import com.teamproject.workhub.repository.userRepository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -132,4 +134,7 @@ public class UserService {
 
         loginUser.setMustChangePassword(false);
     }
+
+    
+
 }
