@@ -25,6 +25,7 @@ import EmployeeManagement from './page1/admin/EmployeeManagement.jsx';
 import AdminDashboard from './page1/admin/AdminDashboard.jsx';
 import DepartmentManagement from './page1/admin/DepartmentManagement.jsx';
 import EmployeeAttendance from './Components/employee/EmployeeAttendance.jsx';
+import EmployeeDetail from './Components/employee/EmployeeDetail.jsx';
 
 // 기타
 import Setting from './page1/Setting.jsx';
