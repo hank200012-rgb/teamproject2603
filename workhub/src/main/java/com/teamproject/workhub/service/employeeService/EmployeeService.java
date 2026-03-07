@@ -50,12 +50,14 @@ public class EmployeeService {
 
     @Transactional(readOnly = true)
     public EmployeeResponseDto employeeDetail(Long id) {
-        // 1. Employee 엔티티를 직접 조회 (프론트에서 넘겨준 id 기준)
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("사원을 찾을 수 없습니다. ID: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("사원(ID: " + id + ")을 찾을 수 없습니다."));
 
-        // 2. Employee에 연결된 User 객체를 가져와서 DTO의 static 메서드로 전달
-        // (Employee 엔티티 내에 'private User user;' 필드가 있다고 가정)
+        // User가 혹시라도 null일 경우를 대비한 체크
+        if (employee.getUser() == null) {
+            throw new IllegalStateException("해당 사원의 계정 정보(User)가 존재하지 않습니다.");
+        }
+
         return EmployeeResponseDto.from(employee.getUser(), employee);
     }
 
