@@ -21,19 +21,16 @@ const EmployeeDetail = () => {
     const { id } = useParams();
 
     useEffect(() => {
-        if (!id) return;
-
-        api.get(`/api/employees/${id}`)
-            .then(res => {
-                console.log("사원 상세 응답:", res.data);
-                setEmployee(res.data);
-            })
-            .catch(err => {
-                console.error("조회 실패:", err);
-            })
-            .finally(() => {
-                setLoading(false);
-            });
+       const fetchData = async () => {
+           try {
+            const response = await api.get(`/api/employees/${id}`);
+            setEmployee(response.data);
+             
+           } catch(error) {
+            console.error('사원 정보 조회 실패:', error);
+           }
+       }
+       fetchData();
     }, [id]);
 
     if (loading) return <div className="p-10 text-center text-slate-400">데이터를 불러오는 중...</div>;
