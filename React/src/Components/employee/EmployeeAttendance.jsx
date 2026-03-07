@@ -4,6 +4,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Clock, ArrowLeft, User } from 'lucide-react';
 import api from '../../api/api';
+import EmployeeDetail from './EmployeeDetail';
+
 
 const statusStyles = {
     NORMAL: "bg-emerald-50 text-emerald-600 border-emerald-100",
@@ -41,6 +43,8 @@ export default function EmployeeAttendance() {
 
     return (
         <div className="max-w-6xl mx-auto p-8 animate-in fade-in duration-700">
+
+            <EmployeeDetail />
          
             <div className="flex items-center justify-between mb-10">
                 <div className="flex items-center gap-6 text-left">
