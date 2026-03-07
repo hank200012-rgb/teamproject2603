@@ -25,6 +25,7 @@ import EmployeeManagement from './page1/admin/EmployeeManagement.jsx';
 import AdminDashboard from './page1/admin/AdminDashboard.jsx';
 import DepartmentManagement from './page1/admin/DepartmentManagement.jsx';
 import EmployeeAttendance from './Components/employee/EmployeeAttendance.jsx';
+import EmployeeDetail from './Components/employee/EmployeeDetail.jsx';
 
 
 // 기타
@@ -65,6 +66,7 @@ function App() {
             <Route path='employees' element={<EmployeeManagement />} />
             <Route path='department' element={<DepartmentManagement />} />
             <Route path='/dashboard1/employee/:id/attendance' element={<EmployeeAttendance/>}/>
+            <Route path="/dashboard1/employee/:id"  element={<EmployeeDetail />} /> 
           </Route>
 
           {/* 404 처리 (필요시 추가) */}
