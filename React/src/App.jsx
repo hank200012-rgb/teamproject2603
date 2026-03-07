@@ -24,14 +24,12 @@ import AttendanceReport from './page1/attendance/Attendance.jsx';
 import EmployeeManagement from './page1/admin/EmployeeManagement.jsx';
 import AdminDashboard from './page1/admin/AdminDashboard.jsx';
 import DepartmentManagement from './page1/admin/DepartmentManagement.jsx';
-import EmployeeAttendance from './Components/employee/EmployeeAttendance.jsx';
-import EmployeeDetail from './Components/employee/EmployeeDetail.jsx';
 import EmployeeMain from './Components/employee/employeeMain.jsx';
 
 // 기타
 import Setting from './page1/Setting.jsx';
 import TaskList from './page1/TaskList.jsx';
-import EmployeeMain from './Components/employee/employeeMain.jsx';
+
 
 function App() {
   return (
