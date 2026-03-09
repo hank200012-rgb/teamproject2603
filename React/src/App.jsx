@@ -6,7 +6,7 @@ import Register from './page1/register';
 import { AuthProvider } from './context/Auth.jsx';
 
 // 레이아웃 및 메인 컨텐츠
-import DashboardLayout from './page1/Dashboard.jsx';
+import DashBoard from './page1/DashBoard.jsx';
 import HomeDashboard from './page1/HomeDashboard.jsx';
 
 // 게시판 관련
@@ -38,31 +38,31 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          {/* 기본 경로 설정 */}
+       
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path='/login' element={<Login />} />
           <Route path='/admin/register' element={<Register />} />
 
-          {/* 통합 대시보드 구조 (DashboardLayout 사용) */}
-          <Route path='/dashboard' element={<DashboardLayout />}>
+         
+          <Route path='/dashboard' element={<DashBoard />}>
             <Route index element={<HomeDashboard />} />
 
-            {/* 게시판 서브 경로 */}
+            
             <Route path='board/list' element={<BoardList />} />
             <Route path='board/add' element={<BoardAdd />} />
             <Route path='board/:id' element={<BoardDetail />} />
             <Route path='board/importance' element={<ImportanceBoard />} />
             <Route path='board/edit/:id' element={<BoardUpdate />} />
 
-            {/* 근태 서브 경로 */}
+            
             <Route path='attendance/me' element={<div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)]"><AttendanceRecords /></div>} />
             <Route path='attendance/report/me' element={<div className="bg-white rounded-[2rem] shadow-[0_10px_40px_rgba(0,0,0,0.04)] p-4"><AttendanceReport /></div>} />
 
-            {/* 업무 및 기타 */}
+           
             <Route path='task' element={<div className="bg-white rounded-[2rem] p-4 shadow-[0_10px_40px_rgba(0,0,0,0.04)]"><TaskList /></div>} />
             <Route path='mypage' element={<div className="bg-white rounded-[2rem] shadow-[0_10px_40px_rgba(0,0,0,0.04)]"><Setting /></div>} />
 
-            {/* 관리자 전용 */}
+            
             <Route path='admin' element={<AdminDashboard />} />
             <Route path='employees' element={<EmployeeManagement />} />
             <Route path='department' element={<DepartmentManagement />} />
@@ -70,7 +70,7 @@ function App() {
             <Route path='/dashboard/employee/:id' element={<EmployeeDetail/>}/>
           </Route>
 
-          {/* 404 처리 (필요시 추가) */}
+          
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </AuthProvider>

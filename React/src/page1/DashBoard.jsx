@@ -4,7 +4,7 @@ import Navbar from '../ui/NavBar';
 import Sidebar from '../ui/Sidebar';
 import { useAuth } from '../context/Auth';
 
-const DashBoard1 = () => {
+const DashBoard = () => {
     const { user } = useAuth();
     const isAdmin = user?.role === 'ADMIN';
 
@@ -24,4 +24,4 @@ const DashBoard1 = () => {
     );
 };
 
-export default DashBoard1;
+export default DashBoard;
