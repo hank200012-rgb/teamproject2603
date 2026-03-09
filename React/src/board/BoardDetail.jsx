@@ -104,7 +104,7 @@ const BoardDetail = () => {
                         {user && user.role === 'ADMIN' && (
                             <div className="flex items-center gap-2">
                                 <Link
-                                    to={`/dashboard1/board/edit/${detail.noticeId}`}
+                                    to={`/dashboard/board/edit/${detail.noticeId}`}
                                     className="inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors"
                                 >
                                     <Edit2 className="h-4 w-4" />
@@ -135,7 +135,7 @@ const BoardDetail = () => {
                 {/* 하단 네비게이션 */}
                 <div className='border-t border-gray-100 p-6 sm:p-8 bg-gray-50'>
                     <Link
-                        to="/dashboard1/board/list"
+                        to="/dashboard/board/list"
                         className='inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors'
                     >
                         <ChevronLeft className="h-4 w-4" />

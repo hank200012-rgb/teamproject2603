@@ -6,7 +6,7 @@ import Register from './page1/register';
 import { AuthProvider } from './context/Auth.jsx';
 
 // 레이아웃 및 메인 컨텐츠
-import DashboardLayout from './page1/Dashboard1.jsx';
+import DashboardLayout from './page1/Dashboard.jsx';
 import HomeDashboard from './page1/HomeDashboard.jsx';
 
 // 게시판 관련
@@ -44,7 +44,7 @@ function App() {
           <Route path='/admin/register' element={<Register />} />
 
           {/* 통합 대시보드 구조 (DashboardLayout 사용) */}
-          <Route path='/dashboard1' element={<DashboardLayout />}>
+          <Route path='/dashboard' element={<DashboardLayout />}>
             <Route index element={<HomeDashboard />} />
 
             {/* 게시판 서브 경로 */}
@@ -66,12 +66,12 @@ function App() {
             <Route path='admin' element={<AdminDashboard />} />
             <Route path='employees' element={<EmployeeManagement />} />
             <Route path='department' element={<DepartmentManagement />} />
-            <Route path='/dashboard1/employee/:id/attendance' element={<EmployeeAttendance/>}/>
-            <Route path='/dashboard1/employee/:id' element={<EmployeeDetail/>}/>
+            <Route path='/dashboard/employee/:id/attendance' element={<EmployeeAttendance/>}/>
+            <Route path='/dashboard/employee/:id' element={<EmployeeDetail/>}/>
           </Route>
 
           {/* 404 처리 (필요시 추가) */}
-          <Route path="*" element={<Navigate to="/dashboard1" replace />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

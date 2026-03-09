@@ -164,7 +164,7 @@ const HomeDashboard = () => {
                 </div>
             </div>
 
-            {/* 중간 섹션: 공지사항 & 할 일 */}
+            
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
                 <div className='bg-white p-8 rounded-3xl border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)]'>
                     <div className="flex justify-between items-center mb-6">

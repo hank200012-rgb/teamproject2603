@@ -32,7 +32,7 @@ const BoardList = () => {
             {/* 상단 네비게이션 및 타이틀 */}
             <div className='mb-6'>
                 <Link
-                    to="/dashboard1"
+                    to="/dashboard"
                     className='mb-4 inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors'
                 >
                     <ChevronLeft className="mr-1 h-4 w-4" />
@@ -42,7 +42,7 @@ const BoardList = () => {
                     <h1 className='text-2xl font-bold text-gray-900'>공지사항</h1>
                     {isAdmin && (
                         <Link
-                            to="/dashboard1/board/add"
+                            to="/dashboard/board/add"
                             className="px-5 py-2.5 bg-blue-600 text-white rounded-lg font-medium text-sm hover:bg-blue-700 transition-colors"
                         >
                             글쓰기
@@ -74,7 +74,7 @@ const BoardList = () => {
                                 return (
                                     <Link
                                         key={board.id}
-                                        to={`/dashboard1/board/${board.noticeId}`}
+                                        to={`/dashboard/board/${board.noticeId}`}
                                         className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-gray-200 p-4 hover:bg-gray-50 transition-colors"
                                     >
                                         <div className="flex flex-col gap-2 min-w-0">

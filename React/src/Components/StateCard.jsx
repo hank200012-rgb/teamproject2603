@@ -41,7 +41,7 @@ const StatsCards = ({ records = [] }) => {
     return record.workHours || 0;
   };
 
-  // --- 이하 계산 로직에 currentTime 적용 ---
+ 
 
   const now = currentTime;
   const currentYear = now.getFullYear();
@@ -101,26 +101,11 @@ const StatsCards = ({ records = [] }) => {
       color: "text-blue-600",
       icon: CalendarCheck,
     },
-    {
-      label: "이번 달 초과근무",
-      value: overtimeFormatted,
-      target: "한도 52h",
-      status: overtimeHours > 0 ? "발생" : "없음",
-      color: "text-slate-900",
-      icon: TrendingUp,
-    },
-    {
-      label: "잔여 연차",
-      value: user?.totalLeave !== undefined ? `${user.totalLeave - (user.usedLeave || 0)}일` : "연동 중",
-      target: `총 ${user?.totalLeave || 15}일`,
-      status: "데이터 연동",
-      color: "text-slate-900",
-      icon: Coffee,
-    },
+    
   ]
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
       {stats.map((stat) => (
         <div
           key={stat.label}

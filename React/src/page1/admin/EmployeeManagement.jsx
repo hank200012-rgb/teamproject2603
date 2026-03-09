@@ -147,7 +147,7 @@ export default function EmployeeManagement() {
                                     <tr key={emp.id} className="hover:bg-slate-50/50 transition-all group">
                                         <td className="px-10 py-6 font-mono text-xs font-bold text-slate-400 tabular-nums">#{emp.employeeNo}</td>
                                         <td className="px-10 py-6 font-black text-slate-900">
-                                            <Link to={`/dashboard1/employee/${emp.id}/attendance`} state={{ employeeNo: emp.employeeNo, name: emp.name }} className="hover:text-blue-600 transition-all flex items-center gap-1 group/link">
+                                            <Link to={`/dashboard/employee/${emp.id}/attendance`} state={{ employeeNo: emp.employeeNo, name: emp.name }} className="hover:text-blue-600 transition-all flex items-center gap-1 group/link">
                                                 {emp.name} <ChevronRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-all" />
                                             </Link>
                                         </td>
