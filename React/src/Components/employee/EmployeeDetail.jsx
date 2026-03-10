@@ -71,19 +71,19 @@ const EmployeeDetail = () => {
                         </p>
                     </div>
                     <div className="hidden md:flex flex-col items-end ml-auto">
-                        <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">입사일</span>
+                        <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">入社日</span>
                         <span className="text-sm font-black text-slate-900 tabular-nums">{employee.joinDate}</span>
                     </div>
                 </div>
 
                 {/* 상세 정보 그리드 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
-                    <InfoRow icon={Mail}         label="이메일"   value={employee.email} />
-                    <InfoRow icon={Phone}        label="전화번호" value={employee.phone} />
-                    <InfoRow icon={Building2}    label="부서"     value={employee.departmentName} />
-                    <InfoRow icon={Briefcase}    label="직급"     value={employee.position} />
-                    <InfoRow icon={CalendarDays} label="입사일"   value={employee.joinDate} />
-                    <InfoRow icon={Hash}         label="사원번호" value={employee.employeeNo} />
+                    <InfoRow icon={Mail}         label="メール"   value={employee.email} />
+                    <InfoRow icon={Phone}        label="電話番号" value={employee.phone} />
+                    <InfoRow icon={Building2}    label="部署"     value={employee.departmentName} />
+                    <InfoRow icon={Briefcase}    label="役職"     value={employee.position} />
+                    <InfoRow icon={CalendarDays} label="入社日"   value={employee.joinDate} />
+                    <InfoRow icon={Hash}         label="社員番号" value={employee.employeeNo} />
                 </div>
             </div>
         </div>

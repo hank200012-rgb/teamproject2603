@@ -8,16 +8,16 @@ export default function DashboardHeader() {
   const { user } = useAuth()
   const location = useLocation()
 
-  // 현재 경로에 따른 타이틀 매핑
+  // 現在のパスに従ったタイトルマッピング
   const getTitle = (path) => {
-    if (path === "/admin") return "관리자 대시보드"
-    if (path.includes("/admin/employees")) return "사원 관리"
-    if (path.includes("/admin/departments")) return "부서 관리"
-    if (path.includes("/attendance")) return "출퇴근 기록"
-    if (path.includes("/schedule")) return "근무 일정"
-    if (path.includes("/report")) return "근태 리포트"
-    if (path.includes("/settings")) return "설정"
-    return "대시보드"
+    if (path === "/admin") return "管理者ダッシュボード"
+    if (path.includes("/admin/employees")) return "社員管理"
+    if (path.includes("/admin/departments")) return "部署管理"
+    if (path.includes("/attendance")) return "出退勤記録"
+    if (path.includes("/schedule")) return "勤務スケジュール"
+    if (path.includes("/report")) return "勤怠レポート"
+    if (path.includes("/settings")) return "設定"
+    return "ダッシュボード"
   }
 
   return (
@@ -28,7 +28,7 @@ export default function DashboardHeader() {
           {getTitle(location.pathname)}
         </h1>
         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-600 border border-emerald-100 uppercase tracking-wider">
-          근무중
+          勤務中
         </span>
       </div>
 
@@ -37,10 +37,10 @@ export default function DashboardHeader() {
         {/* 프로필 정보 (이름, 부서/직급) */}
         <div className="hidden md:flex flex-col items-end">
           <p className="text-sm font-black text-slate-900 leading-none">
-            {user?.name || "사용자"}
+            {user?.name || "ユーザー"}
           </p>
           <p className="mt-1.5 text-[11px] font-bold text-slate-400">
-            {user?.department?.departName || "부서미정"} <span className="mx-1 text-slate-200">|</span> {user?.position || "직급미정"}
+            {user?.department?.departName || "部署未定"} <span className="mx-1 text-slate-200">|</span> {user?.position || "役職未定"}
           </p>
         </div>
 

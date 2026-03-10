@@ -45,7 +45,7 @@ const Chart = ({ type = "workTrend", records = [] }) => {
       }
 
       const d = new Date(date);
-      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
       return {
         date: `${date.slice(5)} (${dayNames[d.getDay()]})`,
         hours: hours
@@ -56,21 +56,21 @@ const Chart = ({ type = "workTrend", records = [] }) => {
   // 2. 근태 상태 데이터 계산 (전체 비율)
   const getPieData = () => {
     if (records.length === 0) return [
-      { name: '데이터 없음', value: 100, color: '#e2e8f0' }
+      { name: 'データなし', value: 100, color: '#e2e8f0' }
     ];
 
     const counts = records.reduce((acc, r) => {
-      const status = r.status || '기타';
+      const status = r.status || 'その他';
       acc[status] = (acc[status] || 0) + 1;
       return acc;
     }, {});
 
     const colors = {
-      '정상': '#3b82f6',
-      '지각': '#f59e0b',
-      '결근': '#ef4444',
-      '휴가': '#10b981',
-      '조퇴': '#8b5cf6'
+      '正常': '#3b82f6',
+      '遅刻': '#f59e0b',
+      '欠勤': '#ef4444',
+      '休暇': '#10b981',
+      '早退': '#8b5cf6'
     };
 
     return Object.keys(counts).map(key => ({
@@ -89,7 +89,7 @@ const Chart = ({ type = "workTrend", records = [] }) => {
         <div className="flex items-center gap-3 mb-8">
           <div className="p-2 bg-blue-50 rounded-xl text-blue-600"><UserCheck className="h-5 w-5" /></div>
           <div>
-            <h3 className="text-lg font-black text-slate-900">근태 비율</h3>
+            <h3 className="text-lg font-black text-slate-900">勤怠比率</h3>
             <p className="text-[11px] text-slate-400 font-bold uppercase">Average Status</p>
           </div>
         </div>
@@ -140,7 +140,7 @@ const Chart = ({ type = "workTrend", records = [] }) => {
         <div className="flex items-center gap-3">
           <div className="p-2 bg-blue-50 rounded-xl text-blue-600"><Clock className="h-5 w-5" /></div>
           <div>
-            <h3 className="text-lg font-black text-slate-900">한 주의 근무 시간</h3>
+            <h3 className="text-lg font-black text-slate-900">今週の勤務時間</h3>
             <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Weekly Work Hours</p>
           </div>
         </div>
@@ -177,7 +177,7 @@ const Chart = ({ type = "workTrend", records = [] }) => {
             <Tooltip
               contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', padding: '12px' }}
               labelStyle={{ fontWeight: 'black', color: '#64748b' }}
-              formatter={(value) => [`${value.toFixed(1)}h`, '근무 시간']}
+              formatter={(value) => [`${value.toFixed(1)}h`, '勤務時間']}
             />
             <Area
               type="monotone"

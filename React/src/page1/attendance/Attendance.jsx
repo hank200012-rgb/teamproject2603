@@ -15,7 +15,7 @@ const Attendance = () => {
             const response = await api.get('/api/attendance/me');
             setRecords(response.data || []);
         } catch (error) {
-            console.error("근태 데이터 로드 실패:", error);
+            console.error("勤怠データロード失敗:", error);
         } finally {
             if (!isSilent) setLoading(false);
         }
@@ -45,7 +45,7 @@ const Attendance = () => {
             <div className="min-h-screen bg-slate-50/50 p-6 flex items-center justify-center">
                 <div className="text-center">
                     <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-                    <p className="text-slate-400 font-bold">실시간 데이터를 불러오는 중...</p>
+                    <p className="text-slate-400 font-bold">リアルタイムデータを読み込み中...</p>
                 </div>
             </div>
         );
@@ -56,9 +56,9 @@ const Attendance = () => {
             {/* 1. 헤더 섹션 */}
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-900 tracking-tight">실시간 근태 리포트</h1>
+                    <h1 className="text-2xl font-bold text-slate-900 tracking-tight">リアルタイム勤怠レポート</h1>
                     <p className="text-sm text-slate-500 mt-1 font-medium">
-                        활동 데이터를 실시간으로 집계하여 시각화된 리포트를 제공합니다.
+                        活動データをリアルタイムで集計し、可視化されたレポートを提供します。
                     </p>
                 </div>
                 <div className="bg-emerald-50 text-emerald-600 px-4 py-2 rounded-2xl flex items-center gap-2 animate-pulse">
@@ -91,7 +91,7 @@ const Attendance = () => {
             <div className="mt-6 p-6 bg-white rounded-2xl border border-slate-200 shadow-sm">
                 <h3 className="text-sm font-bold text-slate-800 mb-2">Notice</h3>
                 <p className="text-xs text-slate-500">
-                    * 모든 데이터는 실시간 전산 기록을 바탕으로 집계됩니다. 오차 발생 시 관리자에게 문의하세요.
+                    * すべてのデータはリアルタイムの記録を基に集計されます。誤差が発生した場合は管理者にお問い合わせください。
                 </p>
             </div>
         </div>

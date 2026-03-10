@@ -29,7 +29,7 @@ const SearchBar = ({ onSearch, onReset }) => {
       <input
         value={position}
         onChange={(e) => setPosition(e.target.value)}
-        placeholder="직급으로 검색 (예: 과장)"
+        placeholder="役職で検索 (例: 課長)"
         style={{
           border: "1px solid #ccc",
           padding: "8px",
@@ -40,24 +40,24 @@ const SearchBar = ({ onSearch, onReset }) => {
         }}
       />
 
-      {/* 🔍 검색 버튼 */}
+      {/* 🔍 検索 버튼 */}
       <button
         onClick={handleSearch}
         style={buttonStyle}
         onMouseEnter={(e) => hoverStyle(e, true)}
         onMouseLeave={(e) => hoverStyle(e, false)}
       >
-        검색
+        検索
       </button>
 
-      {/* 🔄 전체보기 버튼 */}
+      {/* 🔄 全体表示 버튼 */}
       <button
         onClick={handleReset}
         style={buttonStyle}
         onMouseEnter={(e) => hoverStyle(e, true)}
         onMouseLeave={(e) => hoverStyle(e, false)}
       >
-        전체보기
+        全て表示
       </button>
     </div>
   );

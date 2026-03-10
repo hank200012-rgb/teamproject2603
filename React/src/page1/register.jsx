@@ -27,17 +27,17 @@ function Register() {
 
   const handleRegister = async () => {
     if (!inputs.employeeNo || !inputs.name || !inputs.joinDate) {
-      alert("사번, 이름, 입사일은 필수입니다!");
+      alert("社番、名前、入社日は必須です！");
       return;
     }
 
     try {
       await api.post('/api/admin/register', inputs);
-      alert(`[${inputs.name}] 사원 등록이 완료되었습니다!`);
+      alert(`[${inputs.name}] 社員登録が完了しました！`);
       window.location.reload();
     } catch (err) {
       console.error(err);
-      alert("등록 실패: " + (err.response?.data || "오류 발생"));
+      alert("登録失敗: " + (err.response?.data || "エラー発生"));
     }
   };
 
@@ -46,9 +46,9 @@ function Register() {
       <div className="w-full max-w-3xl">
         <div className="mb-10">
           <h1 className="text-4xl font-black text-gray-900 tracking-tight mb-3 flex items-center">
-            <HiUserAdd className="mr-4 text-blue-600" /> 사원 등록
+            <HiUserAdd className="mr-4 text-blue-600" /> 社員登録
           </h1>
-          <p className="text-gray-500 font-medium">시스템에 새로운 구성원을 추가합니다. 모든 정보는 인사 기록으로 관리됩니다.</p>
+          <p className="text-gray-500 font-medium">システムに新しいメンバーを追加します。すべての情報は人事記録として管理されます。</p>
         </div>
 
         {/* 등록 폼 카드 */}
@@ -57,94 +57,94 @@ function Register() {
           <div className="p-10 md:p-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
               
-              {/* 사번 */}
-              <InputGroup 
-                label="사원번호 *" 
-                name="employeeNo" 
-                value={inputs.employeeNo} 
-                onChange={handleChange} 
-                placeholder="8자리 숫자 입력" 
+              {/* 社番 */}
+              <InputGroup
+                label="社員番号 *"
+                name="employeeNo"
+                value={inputs.employeeNo}
+                onChange={handleChange}
+                placeholder="8桁の数字を入力"
                 icon={<HiOutlineIdentification />}
               />
 
-              {/* 이름 */}
-              <InputGroup 
-                label="성명 *" 
-                name="name" 
-                value={inputs.name} 
-                onChange={handleChange} 
-                placeholder="실명 입력" 
+              {/* 名前 */}
+              <InputGroup
+                label="氏名 *"
+                name="name"
+                value={inputs.name}
+                onChange={handleChange}
+                placeholder="本名を入力"
                 icon={<HiOutlineUser />}
               />
 
-              {/* 부서 */}
-              <InputGroup 
-                label="부서코드" 
-                name="departNo" 
-                value={inputs.departNo} 
-                onChange={handleChange} 
-                placeholder="ex) 1" 
+              {/* 部署 */}
+              <InputGroup
+                label="部署コード"
+                name="departNo"
+                value={inputs.departNo}
+                onChange={handleChange}
+                placeholder="例) 1"
                 icon={<HiOutlineOfficeBuilding />}
               />
 
-              {/* 직급 */}
-              <InputGroup 
-                label="직급" 
-                name="position" 
-                value={inputs.position} 
-                onChange={handleChange} 
-                placeholder="ex) 사원, 대리" 
+              {/* 役職 */}
+              <InputGroup
+                label="役職"
+                name="position"
+                value={inputs.position}
+                onChange={handleChange}
+                placeholder="例) 社員、代理"
                 icon={<HiOutlineUser />}
               />
 
-              {/* 이메일 */}
-              <InputGroup 
-                label="이메일" 
-                name="email" 
-                type="email" 
-                value={inputs.email} 
-                onChange={handleChange} 
-                placeholder="company@mail.com" 
+              {/* メール */}
+              <InputGroup
+                label="メール"
+                name="email"
+                type="email"
+                value={inputs.email}
+                onChange={handleChange}
+                placeholder="company@mail.com"
                 icon={<HiOutlineMail />}
               />
 
-              {/* 전화번호 */}
-              <InputGroup 
-                label="연락처" 
-                name="phone" 
-                value={inputs.phone} 
-                onChange={handleChange} 
-                placeholder="010-0000-0000" 
+              {/* 連絡先 */}
+              <InputGroup
+                label="連絡先"
+                name="phone"
+                value={inputs.phone}
+                onChange={handleChange}
+                placeholder="090-0000-0000"
                 icon={<HiOutlinePhone />}
               />
 
-              {/* 입사일 (Full Width) */}
+              {/* 入社日 (Full Width) */}
               <div className="md:col-span-2">
-                <InputGroup 
-                  label="입사일 *" 
-                  name="joinDate" 
-                  type="date" 
-                  value={inputs.joinDate} 
-                  onChange={handleChange} 
+                <InputGroup
+                  label="入社日 *"
+                  name="joinDate"
+                  type="date"
+                  value={inputs.joinDate}
+                  onChange={handleChange}
                   icon={<HiOutlineCalendar />}
                 />
               </div>
             </div>
 
-            {/* 안내 텍스트 */}
+            {/* 案内テキスト */}
             <div className="mt-10 p-4 bg-blue-50 rounded-2xl border border-blue-100 flex items-center">
               <span className="text-blue-600 mr-3">💡</span>
               <p className="text-sm text-blue-700 font-medium">
-                초기 비밀번호는 <span className="font-bold underline">1111</span>로 자동 설정됩니다. 로그인 후 변경을 권장하세요.
+                初期パスワードは <span className="font-bold underline">1111</span> に自動設定されます。ログイン後の変更をお勧めします。
               </p>
             </div>
 
-            {/* 등록 버튼 */}
+            {/* 登録ボタン */}
             <button
               onClick={handleRegister}
               className="w-full mt-10 bg-black hover:bg-gray-800 text-white rounded-2xl h-16 flex items-center justify-center transition-all active:scale-[0.98] shadow-xl shadow-black/10 group"
             >
-              <span className="text-lg font-black mr-2">사원 등록 완료</span>
+              <span className="text-lg font-black mr-2">社員登録完了</span>
               <HiUserAdd className="text-xl group-hover:translate-x-1 transition-transform" />
             </button>
           </div>

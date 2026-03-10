@@ -86,22 +86,22 @@ const StatsCards = ({ records = [] }) => {
   // UI 데이터 구조 (동일)
   const stats = [
     {
-      label: "한 주의 근무 시간",
+      label: "今週の勤務時間",
       value: weekHoursFormatted,
       target: "40h",
-      status: weekHours >= 40 ? "목표 달성" : "진행 중",
+      status: weekHours >= 40 ? "目標達成" : "進行中",
       color: "text-slate-900",
       icon: Clock,
     },
     {
-      label: "이번 달 출근일",
-      value: `${workDays}일`,
-      target: "20일",
-      status: "정상",
+      label: "今月の出勤日",
+      value: `${workDays}日`,
+      target: "20日",
+      status: "正常",
       color: "text-blue-600",
       icon: CalendarCheck,
     },
-    
+
   ]
 
   return (
@@ -124,8 +124,8 @@ const StatsCards = ({ records = [] }) => {
           </div>
           <div className="mt-5 flex items-center justify-between border-t border-slate-50 pt-4">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-400">상태</span>
-              <span className="text-[11px] font-black text-slate-700">{stat.status ?? "기록 없음"}</span>
+              <span className="text-[11px] font-bold text-slate-400">状態</span>
+              <span className="text-[11px] font-black text-slate-700">{stat.status ?? "記録なし"}</span>
             </div>
           </div>
         </div>

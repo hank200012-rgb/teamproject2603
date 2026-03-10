@@ -29,7 +29,7 @@ export default function EmployeeManagement() {
             const responseData = await api.get("/api/admin/employees");
             setEmployees(responseData.data);
         } catch (e) {
-            console.error("데이터 로드 실패", e);
+            console.error("データロード失敗", e);
         } finally {
             setLoading(false);
         }
@@ -64,7 +64,7 @@ export default function EmployeeManagement() {
         e.preventDefault();
         try {
             await api.post("/api/admin/register", inputs);
-            alert("사원이 성공적으로 등록되었습니다.");
+            alert("社員が正常に登録されました.");
             setIsRegModalOpen(false);
             setInputs({
                 employeeNo: '', name: '', password: '1111', departNo: '',
@@ -72,15 +72,15 @@ export default function EmployeeManagement() {
             });
             fetchData();
         } catch (e) {
-            alert("등록 실패: 입력 정보를 확인해주세요.");
+            alert("登録失敗：入力情報を確認してください.");
         }
     };
 
     const handleResetPassword = (id) => {
-        if (!window.confirm("비밀번호를 초기화하시겠습니까?")) return;
+        if (!window.confirm("パスワードをリセットしますか?")) return;
         api.post(`/api/admin/employee/${id}/password-reset`)
-           .then(() => alert("비밀번호 초기화 완료"))
-           .catch(() => alert("실패"));
+           .then(() => alert("パスワードリセット完了"))
+           .catch(() => alert("失敗"));
     };
 
     const rows = (isSearching ? searchList : employees).filter(
@@ -98,7 +98,7 @@ export default function EmployeeManagement() {
                         </div>
                         <h1 className="text-2xl font-black tracking-tight text-slate-900 uppercase">Employee Management</h1>
                     </div>
-                    <p className="text-sm text-slate-400 font-medium italic">사원 인사 정보 관리 시스템</p>
+                    <p className="text-sm text-slate-400 font-medium italic">社員人事情報管理システム</p>
                 </div>
                 <button 
                     onClick={() => setIsRegModalOpen(true)}
@@ -118,7 +118,7 @@ export default function EmployeeManagement() {
                     <div className="flex items-center gap-3">
                         <form onSubmit={handleSearch} className="relative w-72">
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                            <input type="text" placeholder="직급 검색 (예: 대리, 사원)..." className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-xs font-bold outline-none focus:border-slate-400 transition-all shadow-inner" value={searchKeyword} onChange={(e) => setSearchKeyword(e.target.value)} />
+                            <input type="text" placeholder="役職検索（例：係長、社員）..." className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-xs font-bold outline-none focus:border-slate-400 transition-all shadow-inner" value={searchKeyword} onChange={(e) => setSearchKeyword(e.target.value)} />
                         </form>
                         {isSearching && (
                             <button onClick={handleReset} className="p-3 text-slate-400 hover:text-slate-900 bg-white border border-slate-200 rounded-2xl transition-all shadow-sm">
@@ -131,9 +131,9 @@ export default function EmployeeManagement() {
                     <table className="w-full">
                         <thead className="bg-white text-slate-400 font-black border-b border-slate-100 uppercase text-[10px] tracking-widest">
                             <tr>
-                                <th className="px-10 py-6">사번</th>
-                                <th className="px-10 py-6 text-blue-500">성명</th>
-                                <th className="px-10 py-6 text-center">부서 / 직급</th>
+                                <th className="px-10 py-6">社員番号</th>
+                                <th className="px-10 py-6 text-blue-500">氏名</th>
+                                <th className="px-10 py-6 text-center">部署 / 役職</th>
                                 <th className="px-10 py-6 text-right">Action</th>
                             </tr>
                         </thead>
@@ -141,7 +141,7 @@ export default function EmployeeManagement() {
                             {loading ? (
                                 <tr><td colSpan="4" className="px-10 py-32 text-center text-slate-300 font-black animate-pulse uppercase tracking-widest text-xs">Analyzing Database...</td></tr>
                             ) : rows.length === 0 ? (
-                                <tr><td colSpan="4" className="px-10 py-32 text-center text-slate-300 font-black italic text-sm">데이터가 존재하지 않습니다.</td></tr>
+                                <tr><td colSpan="4" className="px-10 py-32 text-center text-slate-300 font-black italic text-sm">データが存在しません。</td></tr>
                             ) : (
                                 rows.map((emp) => (
                                     <tr key={emp.id} className="hover:bg-slate-50/50 transition-all group">
@@ -153,7 +153,7 @@ export default function EmployeeManagement() {
                                         </td>
                                         <td className="px-10 py-6 text-center">
                                             <span className="text-[11px] font-black text-blue-500 bg-blue-50 px-2.5 py-1 rounded-md uppercase tracking-tighter whitespace-nowrap">
-                                                {emp.department?.departName || "미배정"} / {emp.position}
+                                                {emp.department?.departName || "未配属"} / {emp.position}
                                             </span>
                                         </td>
                                         <td className="px-10 py-6 text-right">
@@ -176,7 +176,7 @@ export default function EmployeeManagement() {
                             <div className="p-10 border-b border-slate-50 flex justify-between items-center bg-white">
                                 <div className="space-y-1 text-left">
                                     <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Register Team Member</h3>
-                                    <p className="text-[11px] text-slate-400 font-black uppercase tracking-widest opacity-60 italic">시스템 보안을 위해 정확한 정보를 입력하세요</p>
+                                    <p className="text-[11px] text-slate-400 font-black uppercase tracking-widest opacity-60 italic">システムセキュリティのため、正確な情報を入力してください</p>
                                 </div>
                                 <button type="button" onClick={() => setIsRegModalOpen(false)} className="bg-slate-50 p-3 rounded-2xl hover:bg-slate-900 hover:text-white transition-all group">
                                     <X className="h-5 w-5 text-slate-300 group-hover:text-white group-hover:rotate-90 transition-all" />
@@ -189,15 +189,15 @@ export default function EmployeeManagement() {
                                 <div className="grid grid-cols-2 gap-8">
                                     <div className="space-y-2.5 text-left">
                                         <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1 flex items-center gap-2">
-                                            <Tag className="w-3.5 h-3.5" /> 사번 (ID No.)
+                                            <Tag className="w-3.5 h-3.5" /> 社員番号 (ID No.)
                                         </label>
-                                        <input name="employeeNo" value={inputs.employeeNo} onChange={handleInputChange} placeholder="사번 입력" className="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl text-xs font-black focus:bg-white focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required />
+                                        <input name="employeeNo" value={inputs.employeeNo} onChange={handleInputChange} placeholder="社員番号入力" className="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl text-xs font-black focus:bg-white focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required />
                                     </div>
                                     <div className="space-y-2.5 text-left">
                                         <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1 flex items-center gap-2">
-                                            <Users className="w-3.5 h-3.5" /> 성명 (Full Name)
+                                            <Users className="w-3.5 h-3.5" /> 氏名 (Full Name)
                                         </label>
-                                        <input name="name" value={inputs.name} onChange={handleInputChange} placeholder="성명 입력" className="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl text-xs font-black focus:bg-white focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required />
+                                        <input name="name" value={inputs.name} onChange={handleInputChange} placeholder="氏名入力" className="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl text-xs font-black focus:bg-white focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required />
                                     </div>
                                 </div>
 
@@ -205,11 +205,11 @@ export default function EmployeeManagement() {
                                 <div className="p-8 bg-blue-50/40 rounded-[2.5rem] border border-blue-50/50 grid grid-cols-2 gap-8 shadow-inner shadow-blue-100/10">
                                     <div className="space-y-2.5 text-left">
                                         <label className="text-[11px] font-black text-blue-500 uppercase tracking-widest ml-1">Dept No</label>
-                                        <input name="departNo" value={inputs.departNo} onChange={handleInputChange} placeholder="부서 번호" className="w-full px-6 py-4 bg-white border-none rounded-2xl text-xs font-black focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900" required />
+                                        <input name="departNo" value={inputs.departNo} onChange={handleInputChange} placeholder="部署番号" className="w-full px-6 py-4 bg-white border-none rounded-2xl text-xs font-black focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900" required />
                                     </div>
                                     <div className="space-y-2.5 text-left">
                                         <label className="text-[11px] font-black text-blue-500 uppercase tracking-widest ml-1">Position</label>
-                                        <input name="position" value={inputs.position} onChange={handleInputChange} placeholder="직급 입력" className="w-full px-6 py-4 bg-white border-none rounded-2xl text-xs font-black focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900" required />
+                                        <input name="position" value={inputs.position} onChange={handleInputChange} placeholder="役職入力" className="w-full px-6 py-4 bg-white border-none rounded-2xl text-xs font-black focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900" required />
                                     </div>
                                 </div>
 
@@ -217,20 +217,20 @@ export default function EmployeeManagement() {
                                 <div className="space-y-8">
                                     <div className="space-y-2.5 text-left">
                                         <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1 flex items-center gap-2">
-                                            <Mail className="w-3.5 h-3.5" /> 공식 이메일
+                                            <Mail className="w-3.5 h-3.5" /> 公式メール
                                         </label>
                                         <input type="email" name="email" value={inputs.email} onChange={handleInputChange} placeholder="example@workhub.com" className="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl text-xs font-black focus:bg-white focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required />
                                     </div>
                                     <div className="grid grid-cols-2 gap-8">
                                         <div className="space-y-2.5 text-left">
                                             <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1 flex items-center gap-2">
-                                                <Phone className="w-3.5 h-3.5" /> 연락처
+                                                <Phone className="w-3.5 h-3.5" /> 連絡先
                                             </label>
                                             <input name="phone" value={inputs.phone} onChange={handleInputChange} placeholder="010-0000-0000" className="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl text-xs font-black focus:bg-white focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required />
                                         </div>
                                         <div className="space-y-2.5 text-left">
                                             <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1 flex items-center gap-2">
-                                                <Calendar className="w-3.5 h-3.5" /> 입사일
+                                                <Calendar className="w-3.5 h-3.5" /> 入社日
                                             </label>
                                             <input type="date" name="joinDate" value={inputs.joinDate} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl text-xs font-black focus:bg-white focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required />
                                         </div>
@@ -240,7 +240,7 @@ export default function EmployeeManagement() {
 
                             {/* 푸터 */}
                             <div className="p-10 bg-slate-50/50 border-t border-slate-100 flex gap-4">
-                                <button type="button" onClick={() => setIsRegModalOpen(false)} className="flex-1 py-5 bg-white border border-slate-200 text-slate-400 font-black rounded-3xl hover:bg-slate-100 transition-all uppercase text-[11px] tracking-widest">Cancel</button>
+                                <button type="button" onClick={() => setIsRegModalOpen(false)} className="flex-1 py-5 bg-white border border-slate-200 text-slate-400 font-black rounded-3xl hover:bg-slate-100 transition-all uppercase text-[11px] tracking-widest">キャンセル</button>
                                 <button type="submit" className="flex-[1.6] py-5 bg-slate-900 text-white font-black rounded-3xl hover:bg-black shadow-2xl shadow-slate-200 transition-all active:scale-[0.98] uppercase text-[11px] tracking-widest flex items-center justify-center gap-3">
                                     <UserPlus className="w-4 h-4" /> Save Registration
                                 </button>

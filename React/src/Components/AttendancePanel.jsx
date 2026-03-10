@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import api from '../api/api'; // 본인의 api 경로 확인
+import api from '../api/api';
 
 // 상태별 스타일 정의 (배경색/글자색)
 const statusStyles = {
@@ -35,7 +35,7 @@ export default function Attendance() {
   if (loading) {
     return (
       <div className="w-full py-12 flex justify-center items-center">
-        <div className="text-sm font-bold text-slate-400 animate-pulse italic">기록을 불러오는 중...</div>
+        <div className="text-sm font-bold text-slate-400 animate-pulse italic">記録を読み込み中...</div>
       </div>
     );
   }
@@ -45,14 +45,14 @@ export default function Attendance() {
       {/* 헤더 부분 */}
       <div className="flex items-center justify-between mb-6 px-2">
         <h3 className="text-lg font-black text-slate-900 tracking-tight">
-          최근 출퇴근 기록
+          最近の出退勤記録
         </h3>
         <button
           type="button"
           onClick={() => navigate('/dashboard1/attendance/me')}
           className="group flex items-center gap-1 text-[11px] font-black text-slate-400 transition-all hover:text-blue-600"
         >
-          전체보기
+          全て見る
           <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
         </button>
       </div>
@@ -62,18 +62,18 @@ export default function Attendance() {
         <table className="w-full text-left" role="table">
           <thead>
             <tr className="border-b border-slate-100">
-              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">날짜</th>
-              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">출근</th>
-              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">퇴근</th>
-              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">근무시간</th>
-              <th className="pb-4 text-right text-[11px] font-black uppercase tracking-widest text-slate-400">상태</th>
+              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">日付</th>
+              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">出勤</th>
+              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">退勤</th>
+              <th className="pb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">勤務時間</th>
+              <th className="pb-4 text-right text-[11px] font-black uppercase tracking-widest text-slate-400">ステータス</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-50">
             {records.length === 0 ? (
               <tr>
                 <td colSpan={5} className="py-12 text-center text-sm font-bold text-slate-300 italic">
-                  기록이 없습니다.
+                  記録がありません。
                 </td>
               </tr>
             ) : (
