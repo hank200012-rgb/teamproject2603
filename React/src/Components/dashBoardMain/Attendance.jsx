@@ -127,7 +127,7 @@ export default function AttendancePage() {
                                             <td className="p-6 font-mono text-sm font-medium text-slate-600">{record.checkOutTime?.substring(0, 5) || "--:--"}</td>
                                             <td className="p-6 text-center">
                                                 <span className={`inline-flex items-center px-3 py-1.5 rounded-xl text-[10px] font-black border ${statusStyles[record.statusCode] || ""}`}>
-                                                    {record.status}
+                                                    {{"지각":"遅刻","조퇴":"早退","정상":"正常","결근":"欠勤","휴가":"休暇"}[record.status] || record.status}
                                                 </span>
                                             </td>
                                             <td className="p-6 text-xs text-slate-400 italic truncate max-w-[200px]">{record.notes || "-"}</td>

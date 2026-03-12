@@ -112,7 +112,7 @@ export default function EmployeeAttendance() {
                                                 </td>
                                                 <td className="p-6 text-center">
                                                     <span className={`inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black border tracking-tight shadow-sm ${statusStyles[record.statusCode] || "bg-slate-50 text-slate-400"}`}>
-                                                        {record.status}
+                                                        {{"지각":"遅刻","조퇴":"早退","정상":"正常","결근":"欠勤","휴가":"休暇"}[record.status] || record.status}
                                                     </span>
                                                 </td>
                                                 <td className="p-6 text-xs text-slate-400 italic truncate max-w-[180px]">{record.notes || "-"}</td>
