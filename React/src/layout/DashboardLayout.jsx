@@ -37,7 +37,7 @@ function DashboardLayout() {
     const location = useLocation();
 
     const today = new Date();
-    const dateString = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
+    const dateString = `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日`;
 
     const handleLogout = async () => {
         await logout();
@@ -86,14 +86,14 @@ function DashboardLayout() {
                         active={isActive('/dashboard1') && location.pathname === '/dashboard1'}
                         to="/dashboard"
                         icon={<LayoutDashboard className="h-5 w-5" />}
-                        label="대시보드"
+                        label="ダッシュボード"
                     />
 
                     <MenuButton
                         active={isActive('/dashboard1/board')}
                         to="/dashboard1/board/list"
                         icon={<Bell className="h-5 w-5" />}
-                        label="공지사항"
+                        label="お知らせ"
                     />
 
                     {isUser && (
@@ -103,25 +103,25 @@ function DashboardLayout() {
                                 active={isActive('/dashboard/attendance/records')}
                                 to="/dashboard1/attendance/records"
                                 icon={<Clock className="h-5 w-5" />}
-                                label="출퇴근 기록"
+                                label="出退勤記録"
                             />
                             <MenuButton
                                 active={isActive('/dashboard/task')}
                                 to="/dashboard1/task"
                                 icon={<Calendar className="h-5 w-5" />}
-                                label="근무 일정"
+                                label="勤務スケジュール"
                             />
                             <MenuButton
                                 active={isActive('/dashboard/attendance/report')}
                                 to="/dashboard1/attendance/report"
                                 icon={<FileBarChart className="h-5 w-5" />}
-                                label="근태 리포트"
+                                label="勤怠レポート"
                             />
                             <MenuButton
                                 active={isActive('/dashboard/mypage')}
                                 to="/dashboard1/mypage"
                                 icon={<Settings className="h-5 w-5" />}
-                                label="설정"
+                                label="設定"
                             />
                         </div>
                     )}
@@ -133,19 +133,19 @@ function DashboardLayout() {
                                 active={isActive('/dashboard/admin')}
                                 to="/dashboard1/admin"
                                 icon={<LayoutDashboard className="h-5 w-5" />}
-                                label="관리자 대시보드"
+                                label="管理者ダッシュボード"
                             />
                             <MenuButton
                                 active={isActive('/dashboard/employees')}
                                 to="/dashboard1/employees"
                                 icon={<Users className="h-5 w-5" />}
-                                label="사원 관리"
+                                label="社員管理"
                             />
                             <MenuButton
                                 active={isActive('/dashboard/department')}
                                 to="/dashboard1/department"
                                 icon={<Building2 className="h-5 w-5" />}
-                                label="부서 관리"
+                                label="部署管理"
                             />
                         </div>
                     )}
@@ -164,8 +164,8 @@ function DashboardLayout() {
                     <div>
                         <p className='text-gray-400 font-bold text-sm mb-1'>{dateString}</p>
                         <h1 className='text-3xl font-black text-gray-900'>
-                            {isAdmin ? '관리자님,' : `${user?.name} ${user?.position || '사원'}님,`}
-                            <span className="font-light text-gray-400 ml-2">반가워요! </span>
+                            {isAdmin ? '管理者様、' : `${user?.name} ${user?.position || '社員'}様、`}
+                            <span className="font-light text-gray-400 ml-2">ようこそ! </span>
                         </h1>
                     </div>
                     <div className="flex gap-3">

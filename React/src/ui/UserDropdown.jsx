@@ -24,15 +24,15 @@ const UserDropdown = () => {
             arrowIcon={false}
         >
             <DropdownHeader>
-                <span className='block text-sm font-bold text-slate-900'>{user?.name || '사용자'}</span>
-                <span className='block truncate text-xs font-medium text-slate-500'>{user?.email || '이메일'}</span>
-                <span className='block truncate text-xs font-medium text-slate-500'>{user?.position || '직급'}</span>
+                <span className='block text-sm font-bold text-slate-900'>{user?.name || 'ユーザー'}</span>
+                <span className='block truncate text-xs font-medium text-slate-500'>{user?.email || 'メール'}</span>
+                <span className='block truncate text-xs font-medium text-slate-500'>{user?.position || '役職'}</span>
             </DropdownHeader>
 
-            <DropdownItem><Link to="/dashboard/mypage">내 정보</Link></DropdownItem>
+            <DropdownItem><Link to="/dashboard/mypage">私の情報</Link></DropdownItem>
             <DropdownDivider/>
             <DropdownItem onClick={handleLogout} className="text-red-600 font-bold">
-                로그아웃
+                ログアウト
             </DropdownItem>
         </Dropdown>
     );

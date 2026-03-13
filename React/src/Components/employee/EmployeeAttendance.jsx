@@ -20,7 +20,6 @@ export default function EmployeeAttendance() {
     const navigate = useNavigate();
     const location = useLocation(); 
 
-    
     const empInfo = location.state || {}; 
     const [records, setRecords] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -57,25 +56,22 @@ export default function EmployeeAttendance() {
                     <div>
                         <div className="flex items-center gap-3 mb-1">
                             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-                                
-                                {empInfo.name ? `${empInfo.name} 님의 근무 기록` : "사원 근무 기록"}
+                                {empInfo.name ? `${empInfo.name} さんの勤務記録` : "社員勤務記録"}
                             </h2>
-                            
                             <span className="px-3 py-1 bg-blue-600 text-white rounded-lg text-[10px] font-black tracking-widest flex items-center gap-1.5 shadow-sm">
                                 <User className="w-3 h-3" /> {empInfo.employeeNo || `ID:${id}`}
                             </span>
                         </div>
-                        <p className="text-slate-400 font-medium text-sm italic">전체 출퇴근 타임라인입니다.</p>
+                        <p className="text-slate-400 font-medium text-sm italic">全出退勤タイムラインです。</p>
                     </div>
                 </div>
                 
                 <div className="hidden md:flex flex-col items-end">
                     <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">Total Records</span>
-                    <span className="text-2xl font-black text-slate-900">{records.length}건</span>
+                    <span className="text-2xl font-black text-slate-900">{records.length}件</span>
                 </div>
             </div>
 
-            
             <div className="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
                 <div className="p-8">
                     {loading ? (
@@ -88,16 +84,16 @@ export default function EmployeeAttendance() {
                             <table className="w-full">
                                 <thead>
                                     <tr className="border-b border-slate-100">
-                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">날짜</th>
-                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">출근 시각</th>
-                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">퇴근 시각</th>
-                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">근태 상태</th>
-                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">비고</th>
+                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">日付</th>
+                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">出勤時刻</th>
+                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">退勤時刻</th>
+                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">勤怠状態</th>
+                                        <th className="pb-6 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">備考</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-50 font-sans">
                                     {records.length === 0 ? (
-                                        <tr><td colSpan={5} className="py-32 text-center text-slate-300 font-bold italic">기록된 근무 데이터가 없습니다.</td></tr>
+                                        <tr><td colSpan={5} className="py-32 text-center text-slate-300 font-bold italic">記録された勤務データがありません。</td></tr>
                                     ) : (
                                         records.map((record) => (
                                             <tr key={record.id} className="group hover:bg-slate-50/50 transition-all cursor-default">

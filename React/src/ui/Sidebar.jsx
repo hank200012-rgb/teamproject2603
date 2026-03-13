@@ -15,7 +15,6 @@ const Sidebar = ({ isAdmin }) => {
   const location = useLocation();
   
   const isActive = (path) => {
-    // 정확히 일치하거나 해당 경로로 시작하는지 확인
     return location.pathname === path || location.pathname.startsWith(path + '/');
   };
 
@@ -41,7 +40,7 @@ const Sidebar = ({ isAdmin }) => {
                   : 'hover:bg-slate-900 hover:text-slate-200'
               }`}>
                 <LayoutDashboard className="h-4 w-4" />
-                <span className="text-sm font-medium">대시보드</span>
+                <span className="text-sm font-medium">ダッシュボード</span>
               </div>
             </Link>
 
@@ -50,7 +49,7 @@ const Sidebar = ({ isAdmin }) => {
                 isActive('/dashboard/board') ? 'bg-slate-800 text-white shadow-md' : 'hover:bg-slate-900 hover:text-slate-200'
               }`}>
                 <Bell className="h-4 w-4" />
-                <span className="text-sm font-medium">공지사항</span>
+                <span className="text-sm font-medium">お知らせ</span>
               </div>
             </Link>
           </div>
@@ -66,7 +65,7 @@ const Sidebar = ({ isAdmin }) => {
                   isActive('/dashboard1/attendance/me') ? 'bg-slate-800 text-white shadow-md' : 'hover:bg-slate-900 hover:text-slate-200'
                 }`}>
                   <Clock className="h-4 w-4" />
-                  <span className="text-sm font-medium">출퇴근 기록</span>
+                  <span className="text-sm font-medium">出退勤記録</span>
                 </div>
               </Link>
               <Link to="/dashboard/task" className="block">
@@ -74,7 +73,7 @@ const Sidebar = ({ isAdmin }) => {
                   isActive('/dashboard1/task') ? 'bg-slate-800 text-white shadow-md' : 'hover:bg-slate-900 hover:text-slate-200'
                 }`}>
                   <Calendar className="h-4 w-4" />
-                  <span className="text-sm font-medium">근무 일정</span>
+                  <span className="text-sm font-medium">勤務スケジュール</span>
                 </div>
               </Link>
               <Link to="/dashboard/attendance/report/me" className="block">
@@ -82,7 +81,7 @@ const Sidebar = ({ isAdmin }) => {
                   isActive('/dashboard1/attendance/report/me') ? 'bg-slate-800 text-white shadow-md' : 'hover:bg-slate-900 hover:text-slate-200'
                 }`}>
                   <FileBarChart className="h-4 w-4" />
-                  <span className="text-sm font-medium">근태 리포트</span>
+                  <span className="text-sm font-medium">勤怠レポート</span>
                 </div>
               </Link>
             </div>
@@ -100,7 +99,7 @@ const Sidebar = ({ isAdmin }) => {
                   isActive('/dashboard/employees') ? 'bg-slate-800 text-white shadow-md' : 'hover:bg-slate-900 hover:text-slate-200'
                 }`}>
                   <Users className="h-4 w-4" />
-                  <span className="text-sm font-medium">사원 관리</span>
+                  <span className="text-sm font-medium">社員管理</span>
                 </div>
               </Link>
               <Link to="/dashboard/department" className="block">
@@ -108,7 +107,7 @@ const Sidebar = ({ isAdmin }) => {
                   isActive('/dashboard/department') ? 'bg-slate-800 text-white shadow-md' : 'hover:bg-slate-900 hover:text-slate-200'
                 }`}>
                   <Building2 className="h-4 w-4" />
-                  <span className="text-sm font-medium">부서 관리</span>
+                  <span className="text-sm font-medium">部署管理</span>
                 </div>
               </Link>
             </div>

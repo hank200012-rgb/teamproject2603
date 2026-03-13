@@ -32,11 +32,11 @@ const Setting = () => {
                 phone: phone
             }, { withCredentials: true });
 
-            alert("내 정보가 성공적으로 수정되었습니다.");
+            alert("情報が正常に更新されました。");
             window.location.reload();
         } catch (err) {
             console.error(err);
-            alert(err.response?.data || "정보 수정 중 오류가 발생했습니다.");
+            alert(err.response?.data || "情報更新中にエラーが発生しました。");
         }
     };
 
@@ -45,7 +45,7 @@ const Setting = () => {
         e.preventDefault();
 
         if (newPassword !== confirmPassword) {
-            alert("새 비밀번호 확인이 일치하지 않습니다.");
+            alert("新しいパスワードの確認が一致しません。");
             return;
         }
 
@@ -55,14 +55,14 @@ const Setting = () => {
                 newPassword: newPassword
             }, { withCredentials: true });
 
-            alert("비밀번호가 성공적으로 변경되었습니다.");
+            alert("パスワードが正常に変更されました。");
             window.location.reload();
             setOldPassword("");
             setNewPassword("");
             setConfirmPassword("");
         } catch (err) {
             console.error(err);
-            alert(err.response?.data || "비밀번호 변경 실패");
+            alert(err.response?.data || "パスワード変更失敗");
         }
     };
 
@@ -74,9 +74,9 @@ const Setting = () => {
 
     return (
         <div className="max-w-3xl mx-auto p-4 md:p-8 space-y-12 text-left">
-            {/* 상단 헤더 */}
+            {/* 上部ヘッダー */}
             <div>
-                <h1 className="text-3xl font-black text-gray-900 tracking-tight">계정 설정</h1>
+                <h1 className="text-3xl font-black text-gray-900 tracking-tight">アカウント設定</h1>
                 <p className="text-gray-400 mt-2 font-medium text-sm italic uppercase tracking-wider opacity-70">Security & Profile</p>
             </div>
 
@@ -88,8 +88,8 @@ const Setting = () => {
                             <User className="w-5 h-5" />
                         </div>
                         <div>
-                            <h2 className="text-xl font-black text-gray-900 tracking-tight">개인 정보 수정</h2>
-                            <p className="text-sm text-gray-400 font-medium tracking-tight">기본적인 연락처 정보를 관리합니다.</p>
+                            <h2 className="text-xl font-black text-gray-900 tracking-tight">個人情報修正</h2>
+                            <p className="text-sm text-gray-400 font-medium tracking-tight">基本的な連絡先情報を管理します。</p>
                         </div>
                     </div>
 
@@ -97,7 +97,7 @@ const Setting = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="group">
                                 <label className="flex items-center gap-1.5 text-[13px] font-bold text-gray-700 mb-2 ml-1">
-                                    <CreditCard className="w-3.5 h-3.5" /> 사번 (수정 불가)
+                                    <CreditCard className="w-3.5 h-3.5" /> 社番 (修正不可)
                                 </label>
                                 <input
                                     type="text"
@@ -108,7 +108,7 @@ const Setting = () => {
                             </div>
                             <div className="group">
 
-                                <label className="block text-[13px] font-bold text-gray-700 mb-2 ml-1 transition-colors group-focus-within:text-black">이름</label>
+                                <label className="block text-[13px] font-bold text-gray-700 mb-2 ml-1 transition-colors group-focus-within:text-black">名前</label>
 
                                 <input
 
@@ -129,7 +129,7 @@ const Setting = () => {
 
                         <div className="group">
                             <label className="flex items-center gap-1.5 text-[13px] font-bold text-gray-700 mb-2 ml-1">
-                                <Mail className="w-3.5 h-3.5" /> 이메일 주소
+                                <Mail className="w-3.5 h-3.5" /> メールアドレス
                             </label>
                             <input
                                 type="email"
@@ -142,7 +142,7 @@ const Setting = () => {
 
                         <div className="group">
                             <label className="flex items-center gap-1.5 text-[13px] font-bold text-gray-700 mb-2 ml-1">
-                                <Phone className="w-3.5 h-3.5" /> 전화번호
+                                <Phone className="w-3.5 h-3.5" /> 電話番号
                             </label>
                             <input
                                 type="text"
@@ -155,7 +155,7 @@ const Setting = () => {
 
                         <div className="flex justify-start pt-4 border-t border-gray-50">
                             <button type="submit" className="px-8 py-4 bg-black hover:bg-gray-800 text-white font-bold rounded-2xl transition-all active:scale-[0.98] shadow-xl shadow-black/10 text-sm">
-                                내 정보 저장
+                                私の情報を保存
                             </button>
                         </div>
                     </form>
@@ -168,15 +168,15 @@ const Setting = () => {
                             <ShieldCheck className="w-5 h-5" />
                         </div>
                         <div>
-                            <h2 className="text-xl font-black text-gray-900 tracking-tight">비밀번호 보안</h2>
-                            <p className="text-sm text-gray-400 font-medium tracking-tight">안전한 서비스 이용을 위해 비밀번호를 관리하세요.</p>
+                            <h2 className="text-xl font-black text-gray-900 tracking-tight">パスワードセキュリティ</h2>
+                            <p className="text-sm text-gray-400 font-medium tracking-tight">安全なサービス利用のためにパスワードを管理してください。</p>
                         </div>
                     </div>
 
                     <form onSubmit={handlePwdSave} className="space-y-6">
                         <div className="group">
                             <label className="flex items-center gap-1.5 text-[13px] font-bold text-gray-700 mb-2 ml-1">
-                                <Lock className="w-3.5 h-3.5" /> 현재 비밀번호
+                                <Lock className="w-3.5 h-3.5" /> 現在のパスワード
                             </label>
                             <input
                                 type="password"
@@ -189,7 +189,7 @@ const Setting = () => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="group">
-                                <label className="text-[13px] font-bold text-gray-700 mb-2 ml-1 block">새 비밀번호</label>
+                                <label className="text-[13px] font-bold text-gray-700 mb-2 ml-1 block">新しいパスワード</label>
                                 <input
                                     type="password"
                                     value={newPassword}
@@ -199,7 +199,7 @@ const Setting = () => {
                                 />
                             </div>
                             <div className="group">
-                                <label className="text-[13px] font-bold text-gray-700 mb-2 ml-1 block">새 비밀번호 확인</label>
+                                <label className="text-[13px] font-bold text-gray-700 mb-2 ml-1 block">新しいパスワード確認</label>
                                 <input
                                     type="password"
                                     value={confirmPassword}
@@ -212,7 +212,7 @@ const Setting = () => {
 
                         <div className="flex justify-start pt-4 border-t border-gray-50">
                             <button type="submit" className="px-8 py-4 bg-red-50 hover:bg-red-100 text-red-600 font-bold rounded-2xl transition-all active:scale-[0.98] text-sm">
-                                비밀번호 변경 실행
+                                パスワード変更実行
                             </button>
                         </div>
                     </form>

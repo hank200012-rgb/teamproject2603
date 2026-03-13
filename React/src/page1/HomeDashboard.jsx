@@ -63,20 +63,20 @@ const HomeDashboard = () => {
     const handleCheckIn = async () => {
         try {
             await api.post('/api/attendance/check-in');
-            alert("출근 처리가 완료되었습니다.");
+            alert("出勤処理が完了しました。");
             fetchDashboardStats();
         } catch (error) {
-            alert(error.response?.data || "출근 처리 중 오류가 발생했습니다.");
+            alert(error.response?.data || "出勤処理中にエラーが発生しました。");
         }
     };
 
     const handleCheckOut = async () => {
         try {
             await api.post('/api/attendance/check-out');
-            alert("퇴근 처리가 완료되었습니다.");
+            alert("退勤処理が完了しました。");
             fetchDashboardStats();
         } catch (error) {
-            alert(error.response?.data || "퇴근 처리 중 오류가 발생했습니다.");
+            alert(error.response?.data || "退勤処理中にエラーが発生しました。");
         }
     };
 
@@ -89,12 +89,12 @@ const HomeDashboard = () => {
                     <div>
                         <div className="flex items-center gap-3 mb-5">
                             <div className="p-2 bg-blue-50 rounded-xl text-blue-600"><Clock className="h-5 w-5" /></div>
-                            <p className='text-xs text-gray-400 font-bold uppercase tracking-wider'>오늘 출근</p>
+                            <p className='text-xs text-gray-400 font-bold uppercase tracking-wider'>今日の出勤</p>
                         </div>
                         <p className='text-4xl font-black text-gray-900 tracking-tighter leading-none'>{todayAttendance?.checkInTime || "--:--"}</p>
                     </div>
                     <p className={`text-[12px] font-bold mt-2 ${todayAttendance?.status === 'NORMAL' ? 'text-emerald-500' : 'text-amber-500'}`}>
-                        ● {todayAttendance ? (todayAttendance.status === 'NORMAL' ? '정상 출근' : '지각/미등록') : '출근 전'}
+                        ● {todayAttendance ? (todayAttendance.status === 'NORMAL' ? '正常出勤' : '遅刻/未登録') : '出勤前'}
                     </p>
                 </div>
 
@@ -103,11 +103,11 @@ const HomeDashboard = () => {
                     <div>
                         <div className="flex items-center gap-3 mb-5">
                             <div className="p-2 bg-orange-50 rounded-xl text-orange-600"><Calendar className="h-5 w-5" /></div>
-                            <p className='text-xs text-gray-400 font-bold uppercase tracking-wider'>퇴근 시간</p>
+                            <p className='text-xs text-gray-400 font-bold uppercase tracking-wider'>退勤時間</p>
                         </div>
                         <p className='text-4xl font-black text-gray-900 tracking-tighter leading-none'>{todayAttendance?.checkOutTime || "--:--"}</p>
                     </div>
-                    <p className='text-[12px] text-gray-400 font-bold mt-2'>오늘의 업무 마무리 시간</p>
+                    <p className='text-[12px] text-gray-400 font-bold mt-2'>今日の業務終了時間</p>
                 </div>
 
                 {/* 근태 Quick 액션 */}
@@ -117,7 +117,7 @@ const HomeDashboard = () => {
                             <div className="p-2 bg-indigo-50 rounded-xl text-indigo-600">
                                 <Activity className="h-4 w-4" />
                             </div>
-                            <p className='text-[11px] text-gray-400 font-bold uppercase tracking-wider'>근태 Quick</p>
+                            <p className='text-[11px] text-gray-400 font-bold uppercase tracking-wider'>勤怠クイック</p>
                         </div>
                         <div className={`px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-tight ${todayAttendance?.checkInTime && !todayAttendance?.checkOutTime ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-50 text-slate-400'}`}>
                             {todayAttendance?.checkInTime && !todayAttendance?.checkOutTime ? 'Working' : 'Idle'}
@@ -135,7 +135,7 @@ const HomeDashboard = () => {
                                     }`}
                             >
                                 <LogIn className="h-3.5 w-3.5" />
-                                출근
+                                出勤
                             </button>
                             <button
                                 onClick={handleCheckOut}
@@ -146,7 +146,7 @@ const HomeDashboard = () => {
                                     }`}
                             >
                                 <LogOut className="h-3.5 w-3.5" />
-                                퇴근
+                                退勤
                             </button>
                         </div>
 
@@ -155,9 +155,9 @@ const HomeDashboard = () => {
                             <p className={`text-xs font-black italic ${todayAttendance?.checkInTime && !todayAttendance?.checkOutTime ? 'text-emerald-500' : 'text-slate-400'}`}>
                                 {todayAttendance?.checkInTime
                                     ? (todayAttendance.checkOutTime
-                                        ? '퇴근됨'
-                                        : `근무 중${calculateElapsedTime(todayAttendance.checkInTime)}`)
-                                    : '대기 중'}
+                                        ? '退勤済み'
+                                        : `勤務中${calculateElapsedTime(todayAttendance.checkInTime)}`)
+                                    : '待機中'}
                             </p>
                         </div>
                     </div>
@@ -169,10 +169,10 @@ const HomeDashboard = () => {
                 <div className='bg-white p-8 rounded-3xl border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)]'>
                     <div className="flex justify-between items-center mb-6">
                         <h3 className='font-black text-xl flex items-center gap-2 text-gray-900'>
-                            <Bell className="h-5 w-5 text-amber-500" /> 공지사항
+                            <Bell className="h-5 w-5 text-amber-500" /> お知らせ
                         </h3>
                         <button onClick={() => navigate('/dashboard/board/list')} className='text-[11px] bg-slate-50 px-3 py-1.5 rounded-xl text-gray-400 hover:text-gray-900 font-black transition-colors border border-transparent hover:border-slate-200'>
-                            전체조회 +
+                            全て表示 +
                         </button>
                     </div>
                     <ImportanceBoard />
@@ -180,7 +180,7 @@ const HomeDashboard = () => {
 
                 <div className='bg-gray-50/50 p-8 rounded-3xl border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)]'>
                     <h3 className='font-black text-xl mb-6 flex items-center gap-2 text-gray-900'>
-                        <CheckCircle2 className="h-5 w-5 text-blue-500" /> 나의 업무
+                        <CheckCircle2 className="h-5 w-5 text-blue-500" /> 私の業務
                     </h3>
                     <div className='space-y-3'>
                         {recentTasks.length > 0 ? recentTasks.map((task, index) => (
@@ -196,7 +196,7 @@ const HomeDashboard = () => {
                             </div>
                         )) : (
                             <div className="text-center py-10 text-gray-400 font-bold text-sm bg-white rounded-3xl border border-dashed border-gray-200">
-                                예정된 업무가 없습니다.
+                                予定された業務がありません。
                             </div>
                         )}
                     </div>

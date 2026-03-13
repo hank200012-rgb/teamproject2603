@@ -15,7 +15,7 @@ export default function ClockInCard({ onAttendanceUpdate }) {
       const response = await api.get("/api/attendance/today")
       setAttendance(response.data)
     } catch (error) {
-      console.error("출퇴근 기록 조회 실패", error)
+      console.error("出退勤記録照会失敗", error)
     }
   }
 
@@ -32,8 +32,8 @@ export default function ClockInCard({ onAttendanceUpdate }) {
       await api.post("/api/attendance/check-in")
       await refreshAttendance()
       if (onAttendanceUpdate) onAttendanceUpdate()
-      alert("출근 처리가 완료되었습니다.")
-    } catch (e) { alert("출근 처리 실패") }
+      alert("出勤処理が完了しました。")
+    } catch (e) { alert("出勤処理失敗") }
     finally { setIsLoading(false) }
   }
 
@@ -43,8 +43,8 @@ export default function ClockInCard({ onAttendanceUpdate }) {
       await api.post("/api/attendance/check-out")
       await refreshAttendance()
       if (onAttendanceUpdate) onAttendanceUpdate()
-      alert("퇴근 처리가 완료되었습니다.")
-    } catch (e) { alert("퇴근 처리 실패") }
+      alert("退勤処理が完了しました。")
+    } catch (e) { alert("退勤処理失敗") }
     finally { setIsLoading(false) }
   }
 
@@ -85,7 +85,7 @@ export default function ClockInCard({ onAttendanceUpdate }) {
   return (
     <div className="w-full bg-[#1A1C1E] rounded-[2.5rem] p-8 text-white shadow-2xl shadow-slate-200 border border-slate-800">
       <div className="flex items-center justify-between mb-8">
-        <h3 className="text-lg font-black tracking-tight">출퇴근 체크</h3>
+        <h3 className="text-lg font-black tracking-tight">出退勤チェック</h3>
         <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${isCheckedIn && !isCheckedOut ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
           {isCheckedIn && !isCheckedOut ? "Working" : isCheckedOut ? "Finished" : "Waiting"}
         </span>
@@ -105,10 +105,10 @@ export default function ClockInCard({ onAttendanceUpdate }) {
         </div>
         <div>
           <p className="text-sm font-black text-slate-200">
-            {isCheckedIn ? `${attendance.checkInTime?.substring(0, 5)} 출근 완료` : "출근 전입니다"}
+            {isCheckedIn ? `${attendance.checkInTime?.substring(0, 5)} 出勤完了` : "出勤前です"}
           </p>
           <p className="text-xs font-bold text-slate-500 mt-0.5">
-            {isCheckedIn ? `${elapsedHours}시간 ${elapsedMinutes}분 근무 중` : "오늘의 업무를 시작하세요!"}
+            {isCheckedIn ? `${elapsedHours}時間 ${elapsedMinutes}分 勤務中` : "今日の業務を開始してください！"}
           </p>
         </div>
       </div>
@@ -133,24 +133,24 @@ export default function ClockInCard({ onAttendanceUpdate }) {
 
       {/* 액션 버튼 */}
       {!isCheckedIn ? (
-        <button 
+        <button
           onClick={handleCheckIn}
           disabled={isLoading}
           className="w-full py-4 bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 text-white font-black rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-xl shadow-blue-600/20"
         >
-          <LogIn className="h-5 w-5" /> 출근하기
+          <LogIn className="h-5 w-5" /> 出勤する
         </button>
       ) : !isCheckedOut ? (
-        <button 
+        <button
           onClick={handleCheckOut}
           disabled={isLoading}
           className="w-full py-4 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/20 font-black rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
         >
-          <LogOut className="h-5 w-5" /> 퇴근하기
+          <LogOut className="h-5 w-5" /> 退勤する
         </button>
       ) : (
         <button disabled className="w-full py-4 bg-slate-800 text-slate-500 font-black rounded-2xl flex items-center justify-center gap-2 border border-slate-700">
-          <CheckCircle2 className="h-5 w-5" /> 퇴근 완료
+          <CheckCircle2 className="h-5 w-5" /> 退勤完了
         </button>
       )}
     </div>

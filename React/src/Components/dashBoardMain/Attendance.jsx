@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Calendar, Clock, CheckCircle2 } from 'lucide-react';
 import api from '../../api/api';
-import AttendanceFilter from '../employee/AttendanceFilter'; // 위에서 만든 컴포넌트 임포트
+import AttendanceFilter from '../employee/AttendanceFilter';
 
 const statusStyles = {
     NORMAL: "bg-emerald-50 text-emerald-600 border-emerald-100",
@@ -14,11 +14,11 @@ const statusStyles = {
 };
 
 const statusOptions = [
-    { label: "전체 상태", value: "ALL" },
-    { label: "정상출근", value: "NORMAL" },
-    { label: "지각", value: "LATE" },
-    { label: "결근", value: "ABSENT" },
-    { label: "휴가", value: "VACATION" },
+    { label: "全ステータス", value: "ALL" },
+    { label: "正常出勤", value: "NORMAL" },
+    { label: "遅刻", value: "LATE" },
+    { label: "欠勤", value: "ABSENT" },
+    { label: "休暇", value: "VACATION" },
 ];
 
 export default function AttendancePage() {
@@ -72,8 +72,8 @@ export default function AttendancePage() {
         <div className="space-y-6 max-w-7xl mx-auto p-2 text-left">
             <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
                 <div>
-                    <h2 className="text-2xl font-black text-slate-900 tracking-tight">출퇴근 기록 내역</h2>
-                    <p className="text-slate-500 mt-1 font-medium text-sm italic">원하는 조건을 선택하여 근태 이력을 조회하세요.</p>
+                    <h2 className="text-2xl font-black text-slate-900 tracking-tight">出退勤記録履歴</h2>
+                    <p className="text-slate-500 mt-1 font-medium text-sm italic">条件を選択して勤怠履歴を照会してください。</p>
                 </div>
 
                 {/* 분리된 필터 컴포넌트 호출 */}
@@ -94,7 +94,7 @@ export default function AttendancePage() {
                 <div className="px-8 py-6 border-b border-slate-50 bg-slate-50/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                        <h3 className="text-lg font-black text-slate-800">조회 결과 리스트</h3>
+                        <h3 className="text-lg font-black text-slate-800">照会結果リスト</h3>
                     </div>
                     <div className="text-[10px] font-black text-slate-400 bg-white px-3 py-1 rounded-lg border border-slate-100 shadow-sm uppercase">
                         Total {records.length} Records
@@ -105,18 +105,18 @@ export default function AttendancePage() {
                     {loading ? (
                         <div className="py-24 flex flex-col items-center gap-4 animate-pulse">
                             <div className="w-10 h-10 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
-                            <p className="text-slate-400 font-black text-sm">데이터를 분석 중입니다...</p>
+                            <p className="text-slate-400 font-black text-sm">データを分析中です...</p>
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-left">
                                 <thead>
                                     <tr className="border-b border-slate-100">
-                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">날짜</th>
-                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">출근 시간</th>
-                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">퇴근 시간</th>
-                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">상태</th>
-                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">비고 (메모)</th>
+                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">日付</th>
+                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">出勤時間</th>
+                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">退勤時間</th>
+                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400 text-center">ステータス</th>
+                                        <th className="pb-4 px-6 text-[11px] font-black uppercase tracking-widest text-slate-400">備考（メモ）</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-50">

@@ -55,9 +55,9 @@ const Employee = () => {
       {/* ✅ 검색 컴포넌트 */}
       <SearchBar onSearch={handleSearch} onReset={handleReset} />
 
-      {/* ✅ 검색 결과 없음 메시지 (검색했을 때만) */}
+      {/* ✅ 検索 結果 なし メッセージ (検索したときのみ) */}
       {isSearching && rows.length === 0 && (
-        <div style={{ padding: "0 20px" }}>검색 결과가 없습니다.</div>
+        <div style={{ padding: "0 20px" }}>検索結果がありません。</div>
       )}
 
       {/* ✅ 테이블은 rows 있을 때만 */}
@@ -73,13 +73,13 @@ const Employee = () => {
           >
             <thead>
               <tr style={{ backgroundColor: "#f0f0f0" }}>
-                <th style={{ padding: "12px", width: "11%" }}>사원번호</th>
-                <th style={{ padding: "12px", width: "11%" }}>이름</th>
-                <th style={{ padding: "12px", width: "20%" }}>이메일</th>
-                <th style={{ padding: "12px", width: "20%" }}>전화번호</th>
-                <th style={{ padding: "12px", width: "10%" }}>직급</th>
-                <th style={{ padding: "12px", width: "15%" }}>부서</th>
-                <th style={{ padding: "12px", width: "15%" }}>입사일</th>
+                <th style={{ padding: "12px", width: "11%" }}>社員番号</th>
+                <th style={{ padding: "12px", width: "11%" }}>名前</th>
+                <th style={{ padding: "12px", width: "20%" }}>メール</th>
+                <th style={{ padding: "12px", width: "20%" }}>電話番号</th>
+                <th style={{ padding: "12px", width: "10%" }}>役職</th>
+                <th style={{ padding: "12px", width: "15%" }}>部署</th>
+                <th style={{ padding: "12px", width: "15%" }}>入社日</th>
               </tr>
             </thead>
 
@@ -92,7 +92,7 @@ const Employee = () => {
                   <td style={{ padding: "12px", width: "15%" }}>{emp.phone}</td>
                   <td style={{ padding: "12px", width: "10%" }}>{emp.position}</td>
                   <td style={{ padding: "12px", width: "15%" }}>
-                    {emp.department?.departName || "관리자"}
+                    {emp.department?.departName || "管理者"}
                   </td>
                   <td style={{ padding: "10px", width: "15%" }}>{emp.joinDate}</td>
                 </tr>

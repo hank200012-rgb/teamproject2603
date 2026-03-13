@@ -25,17 +25,17 @@ const Api = () => {
 
     return (
         <div style={{textAlign: 'center'}}>
-            <p>---- 사용자 정보 ----</p>
+            <p>---- ユーザー情報 ----</p>
             {data.map((user) => (
                 <ul key={user.id}>
 
                     <>
                         
-                        <li>이름: {user.name}</li>
-                        <li>이메일: {user.email}</li>
-                        <li>전화번호: {user.phone}</li>
-                        <li>웹사이트: {user.website}</li>
-                        <li>지역: {user.province}</li>
+                        <li>名前: {user.name}</li>
+                        <li>メール: {user.email}</li>
+                        <li>電話番号: {user.phone}</li>
+                        <li>ウェブサイト: {user.website}</li>
+                        <li>地域: {user.province}</li>
 
                     </>
 

@@ -52,12 +52,12 @@ export default function SchedulePage() {
         try {
             const payload = { ...inputs, userId: user?.id, employeeId: user?.employeeId };
             await api.post("/api/task", payload);
-            alert("일정이 등록되었습니다.");
+            alert("スケジュールが登録されました。");
             setIsRegModalOpen(false);
             setInputs({ title: '', description: '', dueDate: new Date().toISOString().split('T')[0], status: 'TODO' });
             loadData();
         } catch (e) {
-            alert("등록 실패: 정보를 확인해주세요.");
+            alert("登録失敗：情報を確認してください。");
         }
     };
 
@@ -66,7 +66,7 @@ export default function SchedulePage() {
             await api.patch(`/api/task/${taskId}/status`, { status: newStatus });
             loadData();
         } catch (error) {
-            alert('상태 변경 실패');
+            alert('状態変更失敗');
         }
     };
 
@@ -81,7 +81,7 @@ export default function SchedulePage() {
                         </div>
                         <h1 className="text-2xl font-black tracking-tight text-slate-900 uppercase">Schedule & Tasks</h1>
                     </div>
-                    <p className="text-sm text-slate-400 font-medium italic">근무 일정 및 업무 프로세스를 체계적으로 관리합니다.</p>
+                    <p className="text-sm text-slate-400 font-medium italic">勤務スケジュールおよび業務プロセスを体系的に管理します。</p>
                 </div>
                 
                 <div className="flex items-center gap-4">
@@ -115,7 +115,7 @@ export default function SchedulePage() {
                         
                         <div className="space-y-4">
                             {tasks.filter(t => t.status === 'IN_PROGRESS').length === 0 ? (
-                                <p className="py-12 text-center text-slate-300 font-bold italic text-sm">진행 중인 업무가 없습니다.</p>
+                                <p className="py-12 text-center text-slate-300 font-bold italic text-sm">進行中の業務がありません。</p>
                             ) : (
                                 tasks.filter(t => t.status === 'IN_PROGRESS').map(task => (
                                     <div key={task.id} className="group bg-slate-50 hover:bg-white p-5 rounded-2xl border border-transparent hover:border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all cursor-default">
@@ -125,7 +125,7 @@ export default function SchedulePage() {
                                         </div>
                                         <div className="flex items-center gap-2 mt-3">
                                             <span className="text-[10px] font-bold text-slate-400 bg-white px-2 py-0.5 rounded border border-slate-100">
-                                                {task.assigneeName || '담당자 미정'}
+                                                {task.assigneeName || '担当者未定'}
                                             </span>
                                             <span className="text-[10px] font-mono text-slate-300">{task.dueDate}</span>
                                         </div>
@@ -146,7 +146,7 @@ export default function SchedulePage() {
                         
                         <div className="space-y-4">
                             {tasks.filter(t => t.status === 'DONE').length === 0 ? (
-                                <p className="py-12 text-center text-slate-300 font-bold italic text-sm">최근 완료된 업무가 없습니다.</p>
+                                <p className="py-12 text-center text-slate-300 font-bold italic text-sm">最近完了した業務がありません。</p>
                             ) : (
                                 tasks.filter(t => t.status === 'DONE').slice(0, 5).map(task => (
                                     <div key={task.id} className="flex items-center justify-between p-5 bg-emerald-50/30 rounded-2xl border border-emerald-100/50">
@@ -189,9 +189,9 @@ export default function SchedulePage() {
                                                         onChange={(e) => handleStatusChange(task.id, e.target.value)}
                                                         className={`px-4 py-1.5 rounded-xl text-[10px] font-black border transition-all outline-none cursor-pointer shadow-sm ${statusStyles[task.status]}`}
                                                     >
-                                                        <option value="TODO">대기</option>
-                                                        <option value="IN_PROGRESS">진행중</option>
-                                                        <option value="DONE">완료</option>
+                                                        <option value="TODO">待機</option>
+                                                        <option value="IN_PROGRESS">進行中</option>
+                                                        <option value="DONE">完了</option>
                                                     </select>
                                                 </div>
                                             </td>
@@ -216,7 +216,7 @@ export default function SchedulePage() {
                             <div className="p-10 border-b border-slate-50 flex justify-between items-center bg-slate-50/20">
                                 <div>
                                     <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">Create New Task</h3>
-                                    <p className="text-[10px] text-slate-400 font-black mt-1 uppercase tracking-widest italic opacity-60">신규 업무 일정을 등록합니다.</p>
+                                    <p className="text-[10px] text-slate-400 font-black mt-1 uppercase tracking-widest italic opacity-60">新規業務スケジュールを登録します。</p>
                                 </div>
                                 <button type="button" onClick={() => setIsRegModalOpen(false)} className="text-slate-300 hover:text-slate-900 transition-colors bg-white p-3 rounded-full border border-slate-100 shadow-sm">
                                     <X className="h-5 w-5" />
@@ -226,7 +226,7 @@ export default function SchedulePage() {
                             <div className="p-10 space-y-8">
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Task Title</label>
-                                    <input name="title" value={inputs.title} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.25rem] text-xs font-black focus:bg-white focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required placeholder="업무 제목을 입력하세요" />
+                                    <input name="title" value={inputs.title} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.25rem] text-xs font-black focus:bg-white focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5 outline-none transition-all text-slate-900" required placeholder="業務タイトルを入力してください" />
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-6">
@@ -237,16 +237,16 @@ export default function SchedulePage() {
                                     <div className="space-y-2">
                                         <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Initial Status</label>
                                         <select name="status" value={inputs.status} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.25rem] text-xs font-black focus:bg-white focus:border-slate-900 outline-none transition-all text-slate-900 appearance-none cursor-pointer">
-                                            <option value="TODO">대기 (TODO)</option>
-                                            <option value="IN_PROGRESS">진행중</option>
-                                            <option value="DONE">완료</option>
+                                            <option value="TODO">待機 (TODO)</option>
+                                            <option value="IN_PROGRESS">進行中</option>
+                                            <option value="DONE">完了</option>
                                         </select>
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Description</label>
-                                    <textarea name="description" value={inputs.description} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.25rem] text-xs font-black focus:bg-white focus:border-slate-900 outline-none transition-all text-slate-900 resize-none" rows="4" placeholder="상세 내용을 입력하세요" />
+                                    <textarea name="description" value={inputs.description} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.25rem] text-xs font-black focus:bg-white focus:border-slate-900 outline-none transition-all text-slate-900 resize-none" rows="4" placeholder="詳細内容を入力してください" />
                                 </div>
                             </div>
 

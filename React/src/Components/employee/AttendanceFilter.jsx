@@ -21,9 +21,9 @@ const AttendanceFilter = ({
                     onChange={(e) => setFilterType(e.target.value)}
                     className="appearance-none bg-transparent pl-4 pr-10 py-2 text-xs font-black text-slate-700 outline-none cursor-pointer z-10"
                 >
-                    <option value="period">📅 기간별</option>
-                    <option value="month">🗓️ 월별</option>
-                    <option value="status">🔍 상태별</option>
+                    <option value="period">📅 期間別</option>
+                    <option value="month">🗓️ 月別</option>
+                    <option value="status">🔍 ステータス別</option>
                 </select>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 pointer-events-none" />
             </div>
@@ -57,14 +57,14 @@ const AttendanceFilter = ({
                             onChange={(e) => setSelectedYear(e.target.value)}
                             className="bg-transparent text-xs font-black text-slate-700 outline-none cursor-pointer"
                         >
-                            {[2024, 2025, 2026].map(y => <option key={y} value={y}>{y}년</option>)}
+                            {[2024, 2025, 2026].map(y => <option key={y} value={y}>{y}年</option>)}
                         </select>
                         <select 
                             value={selectedMonth} 
                             onChange={(e) => setSelectedMonth(e.target.value)}
                             className="bg-transparent text-xs font-black text-slate-700 outline-none cursor-pointer"
                         >
-                            {Array.from({length: 12}, (_, i) => i + 1).map(m => <option key={m} value={m}>{m}월</option>)}
+                            {Array.from({length: 12}, (_, i) => i + 1).map(m => <option key={m} value={m}>{m}月</option>)}
                         </select>
                     </div>
                 )}
@@ -90,12 +90,12 @@ const AttendanceFilter = ({
                     className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 text-white rounded-2xl text-xs font-black hover:bg-black transition-all active:scale-95 shadow-lg shadow-slate-200"
                 >
                     <Search className="w-3.5 h-3.5" />
-                    조회하기
+                    照会する
                 </button>
                 <button 
                     onClick={onReset}
                     className="p-2.5 bg-slate-100 text-slate-400 rounded-2xl hover:bg-slate-200 hover:text-slate-600 transition-all active:rotate-180 duration-500"
-                    title="초기화"
+                    title="初期化"
                 >
                     <RefreshCw className="w-4 h-4" />
                 </button>

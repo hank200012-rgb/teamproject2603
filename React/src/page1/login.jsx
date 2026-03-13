@@ -29,18 +29,18 @@ const Login = () => {
             const response = await api.post('/api/login', inputs);
             console.log('로그인 응답:', response.data);
 
-            // AuthContext의 login 함수 사용 (상태 업데이트 및 저장)
+            // AuthContextのlogin関数を使用 (状態更新および保存)
             login(response.data);
 
-            alert("로그인 성공");
+            alert("ログイン成功");
             if (response.data.role === 'ADMIN') {
                 navigate("/dashboard/admin");
             } else {
                 navigate("/dashboard");
             }
         } catch (e) {
-            console.error('로그인 에러:', e);
-            alert("로그인 실패: 사번이나 비밀번호를 확인해주세요.");
+            console.error('ログインエラー:', e);
+            alert("ログイン失敗: 社番またはパスワードを確認してください。");
         }
     };
 
@@ -49,25 +49,25 @@ const Login = () => {
             {/* 메인 로그인 컨테이너: 약간 더 넓은 라운드와 깊이감 있는 그림자 */}
             <div className="w-full max-w-[420px] bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 p-10 transition-all">
 
-                {/* 로고 및 상단 헤더 */}
+                {/* ロゴと上部ヘッダー */}
                 <div className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center w-12 h-12 bg-black rounded-xl mb-6 shadow-lg shadow-gray-200">
                         <span className="text-white text-xl font-black">H</span>
                     </div>
-                    <h1 className="text-3xl font-black text-gray-900 tracking-tight mb-3">로그인</h1>
-                    <p className="text-gray-400 text-sm font-medium">서비스 이용을 위해 사번을 입력해 주세요</p>
+                    <h1 className="text-3xl font-black text-gray-900 tracking-tight mb-3">ログイン</h1>
+                    <p className="text-gray-400 text-sm font-medium">サービス利用のため、社番を入力してください</p>
                 </div>
 
                 {/* 입력 필드 섹션 */}
                 <div className="space-y-5">
                     <div className="group">
                         <label className="block text-[13px] font-bold text-gray-700 mb-2 ml-1 transition-colors group-focus-within:text-black">
-                            사원번호
+                            社員番号
                         </label>
                         <input
                             name='employeeNo'
                             type="text"
-                            placeholder="사번을 입력하세요"
+                            placeholder="社員番号を入力してください"
                             value={inputs.employeeNo}
                             onChange={handleChange}
                             className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-2xl focus:bg-white focus:ring-2 focus:ring-black/5 focus:border-black outline-none transition-all duration-200 text-sm placeholder:text-gray-300"
@@ -77,10 +77,10 @@ const Login = () => {
                     <div className="group">
                         <div className="flex justify-between items-center mb-2 ml-1">
                             <label className="text-[13px] font-bold text-gray-700 transition-colors group-focus-within:text-black">
-                                비밀번호
+                                パスワード
                             </label>
-                            <Link to="/find-password" title="비밀번호 찾기" className="text-xs text-gray-400 hover:text-black transition-colors">
-                                비밀번호 찾기
+                            <Link to="/find-password" title="パスワードをお忘れの方" className="text-xs text-gray-400 hover:text-black transition-colors">
+                                パスワードをお忘れの方
                             </Link>
                         </div>
                         <input
@@ -99,15 +99,15 @@ const Login = () => {
                     onClick={handleLogin}
                     className="w-full mt-10 bg-black hover:bg-gray-800 text-white rounded-2xl h-14 flex items-center justify-center transition-all active:scale-[0.98] shadow-xl shadow-black/10"
                 >
-                    <span className="text-[16px] font-bold">로그인</span>
+                    <span className="text-[16px] font-bold">ログイン</span>
                 </button>
 
                 {/* 하단 안내 문구 */}
                 <div className="mt-10 text-center">
                     <p className="text-[13px] text-gray-400 font-medium">
-                        계정 문제 발생 시
+                        アカウントに問題が発生した場合は
                         <span className="text-black font-bold ml-1.5 cursor-pointer underline underline-offset-4 decoration-gray-200 hover:decoration-black transition-all">
-                            관리자에게 문의
+                            管理者にお問い合わせ
                         </span>
                     </p>
                 </div>

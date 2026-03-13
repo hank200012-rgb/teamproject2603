@@ -31,8 +31,8 @@ export default function DepartmentManagement() {
             setDepartments(response.data)
             console.log("불러온 부서 데이터:", response.data)
         } catch (error) {
-            console.error("부서 목록 로드 실패:", error)
-            alert("부서 목록을 불러오는데 실패했습니다.")
+            console.error("部署一覧ロード失敗:", error)
+            alert("部署一覧の取得に失敗しました.")
         } finally {
             setLoading(false)
         }
@@ -73,7 +73,7 @@ export default function DepartmentManagement() {
 
         try {
             if (editingDept) {
-                alert("수정 기능은 아직 백엔드 API가 연결되지 않았습니다.")
+                alert("修正機能はまだバックエンドAPIが接続されていません.")
             } else {
                 await adminCreateDepartment(formData)
             }
@@ -81,21 +81,21 @@ export default function DepartmentManagement() {
             loadDepartments() 
         } catch (error) {
             
-            const errorMsg = error.response?.data?.message || error.message || "처리에 실패했습니다."
+            const errorMsg = error.response?.data?.message || error.message || "処理に失敗しました."
             alert(errorMsg)
         }
     }
 
     
     const handleDelete = async (id) => {
-        if (!window.confirm("정말 이 부서를 삭제하시겠습니까? 관련 사원 정보에 영향을 줄 수 있습니다.")) return
-        
+        if (!window.confirm("この部署を削除してもよろしいですか？関連社員情報に影響を与える可能性があります.")) return
+
         try {
             const message = await adminDeleteDepartment(id)
-            console.log("삭제 응답:", message)
-            loadDepartments() 
+            console.log("削除応答:", message)
+            loadDepartments()
         } catch (error) {
-            const errorMsg = error.response?.data || error.message || "삭제 실패"
+            const errorMsg = error.response?.data || error.message || "削除失敗"
             alert(errorMsg)
         }
     }
@@ -104,41 +104,41 @@ export default function DepartmentManagement() {
         <div className="flex flex-col gap-6 p-6 bg-slate-50 min-h-screen">
             <div className="flex items-center justify-between text-slate-900">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight">부서 관리</h1>
-                    <p className="text-sm text-slate-500 font-medium">Workhub 조직의 부서를 추가하고 정보를 관리합니다.</p>
+                    <h1 className="text-2xl font-bold tracking-tight">部署管理</h1>
+                    <p className="text-sm text-slate-500 font-medium">Workhub組織の部署を追加し、情報を管理します。</p>
                 </div>
                 <button
                     onClick={handleOpenCreate}
                     className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition-all active:scale-95"
                 >
                     <Plus className="h-4 w-4" />
-                    부서 생성
+                    部署作成
                 </button>
             </div>
 
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div className="p-6 border-b border-slate-100">
-                    <h2 className="text-lg font-bold text-slate-900">부서 목록</h2>
+                    <h2 className="text-lg font-bold text-slate-900">部署一覧</h2>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-sm">
                         <thead>
                             <tr className="bg-slate-50/50 border-b border-slate-100 text-slate-600">
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider">부서명</th>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider">연락처</th>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider">이메일</th>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider">위치</th>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider text-right">관리</th>
+                                <th className="px-6 py-4 font-bold uppercase tracking-wider">部署名</th>
+                                <th className="px-6 py-4 font-bold uppercase tracking-wider">連絡先</th>
+                                <th className="px-6 py-4 font-bold uppercase tracking-wider">イメール</th>
+                                <th className="px-6 py-4 font-bold uppercase tracking-wider">所在地</th>
+                                <th className="px-6 py-4 font-bold uppercase tracking-wider text-right">管理</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                             {loading ? (
                                 <tr>
-                                    <td colSpan="5" className="px-6 py-12 text-center text-slate-400">데이터를 불러오는 중...</td>
+                                    <td colSpan="5" className="px-6 py-12 text-center text-slate-400">データを読み込み中...</td>
                                 </tr>
                             ) : departments.length === 0 ? (
                                 <tr>
-                                    <td colSpan="5" className="px-6 py-12 text-center text-slate-400">등록된 부서가 없습니다.</td>
+                                    <td colSpan="5" className="px-6 py-12 text-center text-slate-400">登録された部署がありません。</td>
                                 </tr>
                             ) : (
                                 departments.map((dept, index) => (
@@ -177,13 +177,13 @@ export default function DepartmentManagement() {
                     <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
                         <form onSubmit={handleSubmit}>
                             <div className="p-6 border-b border-slate-100 flex justify-between items-center">
-                                <h3 className="text-lg font-bold">부서 등록</h3>
+                                <h3 className="text-lg font-bold">部署登録</h3>
                                 <button type="button" onClick={() => setIsDialogOpen(false)}><X className="h-5 w-5 text-slate-400" /></button>
                             </div>
                             
                             <div className="p-6 space-y-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">부서명</label>
+                                    <label className="text-xs font-bold text-slate-700">部署名</label>
                                     <input
                                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-slate-900 outline-none"
                                         value={formData.departName}
@@ -192,7 +192,7 @@ export default function DepartmentManagement() {
                                     />
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">연락처</label>
+                                    <label className="text-xs font-bold text-slate-700">連絡先</label>
                                     <input
                                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-slate-900 outline-none"
                                         value={formData.departTel}
@@ -201,7 +201,7 @@ export default function DepartmentManagement() {
                                     />
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">이메일</label>
+                                    <label className="text-xs font-bold text-slate-700">イメール</label>
                                     <input
                                         type="email"
                                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-slate-900 outline-none"
@@ -211,7 +211,7 @@ export default function DepartmentManagement() {
                                     />
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">위치</label>
+                                    <label className="text-xs font-bold text-slate-700">所在地</label>
                                     <input
                                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-slate-900 outline-none"
                                         value={formData.departLocation}
@@ -222,8 +222,8 @@ export default function DepartmentManagement() {
                             </div>
                             
                             <div className="p-6 bg-slate-50 flex gap-3">
-                                <button type="button" onClick={() => setIsDialogOpen(false)} className="flex-1 py-2.5 bg-white border rounded-xl font-bold">취소</button>
-                                <button type="submit" className="flex-1 py-2.5 bg-slate-900 text-white rounded-xl font-bold">등록 완료</button>
+                                <button type="button" onClick={() => setIsDialogOpen(false)} className="flex-1 py-2.5 bg-white border rounded-xl font-bold">キャンセル</button>
+                                <button type="submit" className="flex-1 py-2.5 bg-slate-900 text-white rounded-xl font-bold">登録完了</button>
                             </div>
                         </form>
                     </div>

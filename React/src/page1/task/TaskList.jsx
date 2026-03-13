@@ -81,21 +81,21 @@ export default function SchedulePage({ user }) {
             {/* 1. 헤더 */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-black tracking-tight">근무 일정 관리</h1>
-                    <p className="text-sm text-slate-500 font-medium">부서 및 개인 업무 일정을 관리합니다.</p>
+                    <h1 className="text-2xl font-black tracking-tight">勤務スケジュール管理</h1>
+                    <p className="text-sm text-slate-500 font-medium">部署および個人の業務スケジュールを管理します。</p>
                 </div>
                 <button 
                     onClick={() => setIsModalOpen(true)}
                     className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition-all"
                 >
-                    <Plus className="h-4 w-4" /> 일정 추가
+                    <Plus className="h-4 w-4" /> スケジュール追加
                 </button>
             </div>
 
             {/* 2. 탭 메뉴 */}
             <div className="flex p-1 bg-slate-100 rounded-2xl w-fit">
-                <button onClick={() => setActiveTab("daily")} className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === "daily" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>일별 요약</button>
-                <button onClick={() => setActiveTab("all")} className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === "all" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>전체 리스트</button>
+                <button onClick={() => setActiveTab("daily")} className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === "daily" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>日別まとめ</button>
+                <button onClick={() => setActiveTab("all")} className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === "all" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>全リスト</button>
             </div>
 
             {/* 3. 메인 콘텐츠 (좌우 분할) */}
@@ -105,7 +105,7 @@ export default function SchedulePage({ user }) {
                     {/* [좌측] 캘린더 영역 (고정 너비) */}
                     <div className="w-full xl:w-[400px] shrink-0 bg-white rounded-[2.5rem] border border-slate-200 p-8 shadow-sm">
                         <div className="flex items-center justify-between mb-8">
-                            <h3 className="text-lg font-black text-slate-900">{selectedDate.getFullYear()}년 {selectedDate.getMonth() + 1}월</h3>
+                            <h3 className="text-lg font-black text-slate-900">{selectedDate.getFullYear()}年{selectedDate.getMonth() + 1}月</h3>
                             <div className="flex gap-1 text-slate-400">
                                 <button onClick={() => setSelectedDate(new Date(selectedDate.setMonth(selectedDate.getMonth() - 1)))} className="p-2 hover:bg-slate-50 rounded-xl transition-colors"><ChevronLeft className="h-5 w-5" /></button>
                                 <button onClick={() => setSelectedDate(new Date(selectedDate.setMonth(selectedDate.getMonth() + 1)))} className="p-2 hover:bg-slate-50 rounded-xl transition-colors"><ChevronRight className="h-5 w-5" /></button>
@@ -123,7 +123,7 @@ export default function SchedulePage({ user }) {
                     <div className="flex-1 w-full space-y-6">
                         <div className="flex items-center gap-3 px-2">
                             <div className="p-2 bg-blue-50 rounded-xl text-blue-600"><Clock className="h-5 w-5" /></div>
-                            <h3 className="text-xl font-black">{selectedDate.getMonth() + 1}월 {selectedDate.getDate()}일 일정</h3>
+                            <h3 className="text-xl font-black">{selectedDate.getMonth() + 1}月{selectedDate.getDate()}日のスケジュール</h3>
                         </div>
 
                         <div className="space-y-4">
@@ -146,7 +146,7 @@ export default function SchedulePage({ user }) {
                             ) : (
                                 <div className="bg-slate-50 border-2 border-dashed border-slate-100 rounded-[2.5rem] p-20 text-center">
                                     <CalendarIcon className="h-12 w-12 text-slate-200 mx-auto mb-4" />
-                                    <p className="text-slate-400 font-bold">선택된 날짜에는 예정된 업무가 없습니다.</p>
+                                    <p className="text-slate-400 font-bold">選択された日付には予定された業務がありません。</p>
                                 </div>
                             )}
                         </div>
@@ -158,9 +158,9 @@ export default function SchedulePage({ user }) {
                     <table className="w-full text-left text-sm">
                         <thead className="bg-slate-50 border-b border-slate-100 text-slate-500">
                             <tr>
-                                <th className="px-6 py-4 font-bold text-[11px] uppercase tracking-wider">업무 정보</th>
-                                <th className="px-6 py-4 font-bold text-[11px] uppercase tracking-wider text-center">상태</th>
-                                <th className="px-6 py-4 font-bold text-[11px] uppercase tracking-wider text-right">기한</th>
+                                <th className="px-6 py-4 font-bold text-[11px] uppercase tracking-wider">業務情報</th>
+                                <th className="px-6 py-4 font-bold text-[11px] uppercase tracking-wider text-center">状態</th>
+                                <th className="px-6 py-4 font-bold text-[11px] uppercase tracking-wider text-right">期限</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
@@ -168,7 +168,7 @@ export default function SchedulePage({ user }) {
                                 <tr key={task.id} className="hover:bg-slate-50/50 transition-colors">
                                     <td className="px-6 py-4">
                                         <p className="font-bold text-slate-900">{task.title}</p>
-                                        <p className="text-xs text-slate-400">{task.assigneeName} 담당</p>
+                                        <p className="text-xs text-slate-400">{task.assigneeName} 担当</p>
                                     </td>
                                     <td className="px-6 py-4 text-center">
                                         <span className={`px-3 py-1 rounded-full text-[10px] font-black border ${getStatusStyle(task.status)}`}>
