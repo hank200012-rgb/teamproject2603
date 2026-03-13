@@ -100,7 +100,7 @@ export default function Attendance() {
                     <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black border transition-colors ${
                       statusStyles[record.statusCode] || "bg-slate-50 text-slate-500 border-slate-100"
                     }`}>
-                      {record.status}   
+                      {{"지각":"遅刻","조퇴":"早退","정상":"正常","결근":"欠勤","휴가":"休暇"}[record.status] || record.status}   
                     </span>
                   </td>
                 </tr>

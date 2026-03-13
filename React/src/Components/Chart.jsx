@@ -56,7 +56,11 @@ const Chart = ({ type = "workTrend", records = [] }) => {
       { name: 'データなし', value: 100, color: '#e2e8f0' }
     ];
     const counts = records.reduce((acc, r) => {
+<<<<<<< HEAD
       const status = statusMap[r.status] || r.status || 'その他';
+=======
+      const status = r.status || 'その他';
+>>>>>>> origin/main
       acc[status] = (acc[status] || 0) + 1;
       return acc;
     }, {});
@@ -150,6 +154,18 @@ const Chart = ({ type = "workTrend", records = [] }) => {
               contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', padding: '12px' }}
               labelStyle={{ fontWeight: 'black', color: '#64748b' }}
               formatter={(value) => [`${value.toFixed(1)}h`, '勤務時間']}
+<<<<<<< HEAD
+=======
+            />
+            <Area
+              type="monotone"
+              dataKey="hours"
+              stroke="#3b82f6"
+              strokeWidth={4}
+              fillOpacity={1}
+              fill="url(#workGradient)"
+              activeDot={{ r: 6, strokeWidth: 0, fill: '#3b82f6' }}
+>>>>>>> origin/main
             />
             <Area type="monotone" dataKey="hours" stroke="#3b82f6" strokeWidth={4} fillOpacity={1} fill="url(#workGradient)" activeDot={{ r: 6, strokeWidth: 0, fill: '#3b82f6' }} />
           </AreaChart>
